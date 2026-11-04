@@ -6,10 +6,10 @@
 (function() {
 
 const LEVELS = {
-  beginner:     { name: "Beginner (A1–A2)",       color: "#58cc02" },
-  intermediate: { name: "Intermediate (B1)",       color: "#1cb0f6" },
-  advanced:     { name: "Advanced (B2)",           color: "#ce82ff" },
-  expert:       { name: "Expert / Technical (C1)", color: "#ff9600" },
+  beginner:     { name: "Beginner (A1–A2)",       color: "#7040ff" },
+  intermediate: { name: "Intermediate (B1)",       color: "#0596b1" },
+  advanced:     { name: "Advanced (B2)",           color: "#db2777" },
+  expert:       { name: "Expert / Technical (C1)", color: "#ea580c" },
 };
 
 // Schaltzeichen als Inline-SVG (immer scharf, kein externes Asset)
@@ -29,17 +29,10 @@ const SYMBOLS = {
   transformer:   `<svg viewBox="0 0 120 60"><line x1="0" y1="30" x2="30" y2="30" stroke="currentColor" stroke-width="2"/><path d="M 30 30 Q 35 20 40 30 Q 45 20 50 30 Q 55 20 55 30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="60" y1="10" x2="60" y2="50" stroke="currentColor" stroke-width="2"/><line x1="64" y1="10" x2="64" y2="50" stroke="currentColor" stroke-width="2"/><path d="M 69 30 Q 74 20 79 30 Q 84 20 89 30 Q 94 20 94 30" fill="none" stroke="currentColor" stroke-width="2"/><line x1="94" y1="30" x2="120" y2="30" stroke="currentColor" stroke-width="2"/></svg>`,
 };
 
-// ==================================================================
-// LEKTIONEN – Englisches Vokabular in Themenblöcken
-// ==================================================================
 const LESSONS = [
-
-  // ============ BASICS (Grundlagen) ============
+  // ============ BASICS ============
   {
-    id: "basics_1",
-    thema: "Basics",
-    titel: "Basic Quantities",
-    icon: "⚡",
+    id: "basics_1", thema: "Basics", titel: "Basic Quantities", icon: "⚡",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Spannung", back: "voltage  🔊  /ˈvəʊl.tɪdʒ/\nBeispiel: 'The voltage is 230 volts.'" },
@@ -55,10 +48,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "basics_2",
-    thema: "Basics",
-    titel: "Units & Symbols",
-    icon: "📐",
+    id: "basics_2", thema: "Basics", titel: "Units & Symbols", icon: "📐",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Volt (V)", back: "volt – die Einheit der Spannung (voltage).\nExample: 'a nine-volt battery'" },
@@ -74,10 +64,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "basics_3",
-    thema: "Basics",
-    titel: "Ohm's Law & Sentences",
-    icon: "🧮",
+    id: "basics_3", thema: "Basics", titel: "Ohm's Law & Sentences", icon: "🧮",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Ohmsches Gesetz", back: "Ohm's Law:  V = I · R\n(Voltage = Current × Resistance)" },
@@ -93,12 +80,9 @@ const LESSONS = [
     ],
   },
 
-  // ============ COMPONENTS (Bauteile) ============
+  // ============ COMPONENTS ============
   {
-    id: "comp_1",
-    thema: "Components",
-    titel: "Passive Components",
-    icon: "🔩",
+    id: "comp_1", thema: "Components", titel: "Passive Components", icon: "🔩",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Widerstand (Bauteil)", back: "resistor  🔊  /rɪˈzɪs.tər/" },
@@ -116,10 +100,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "comp_2",
-    thema: "Components",
-    titel: "Semiconductors",
-    icon: "💡",
+    id: "comp_2", thema: "Components", titel: "Semiconductors", icon: "💡",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Diode", back: "diode  🔊  /ˈdaɪ.əʊd/\nlässt Strom nur in einer Richtung durch." },
@@ -136,10 +117,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "comp_3",
-    thema: "Components",
-    titel: "Electromechanical Parts",
-    icon: "⚙️",
+    id: "comp_3", thema: "Components", titel: "Electromechanical Parts", icon: "⚙️",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Schalter", back: "switch  🔊  /swɪtʃ/" },
@@ -158,12 +136,9 @@ const LESSONS = [
     ],
   },
 
-  // ============ CIRCUITS (Schaltungen) ============
+  // ============ CIRCUITS ============
   {
-    id: "circ_1",
-    thema: "Circuits",
-    titel: "Circuit Basics",
-    icon: "🔗",
+    id: "circ_1", thema: "Circuits", titel: "Circuit Basics", icon: "🔗",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Stromkreis", back: "circuit  🔊  /ˈsɜː.kɪt/" },
@@ -180,10 +155,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "circ_2",
-    thema: "Circuits",
-    titel: "Circuit States",
-    icon: "🔀",
+    id: "circ_2", thema: "Circuits", titel: "Circuit States", icon: "🔀",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "geschlossener Stromkreis", back: "closed circuit – current can flow" },
@@ -198,10 +170,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "circ_3",
-    thema: "Circuits",
-    titel: "AC / DC & Signals",
-    icon: "〰️",
+    id: "circ_3", thema: "Circuits", titel: "AC / DC & Signals", icon: "〰️",
     levels: ["advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Wechselspannung / -strom", back: "alternating current (AC)  🔊  /ˈɔːl.tə.neɪ.tɪŋ/" },
@@ -218,10 +187,7 @@ const LESSONS = [
 
   // ============ INSTALLATION ============
   {
-    id: "inst_1",
-    thema: "Installation",
-    titel: "Wires & Cables",
-    icon: "🔌",
+    id: "inst_1", thema: "Installation", titel: "Wires & Cables", icon: "🔌",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Leiter (Ader)", back: "wire / conductor  🔊  /kənˈdʌk.tər/" },
@@ -238,10 +204,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "inst_2",
-    thema: "Installation",
-    titel: "Phase, Neutral & Ground",
-    icon: "🏠",
+    id: "inst_2", thema: "Installation", titel: "Phase, Neutral & Ground", icon: "🏠",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Außenleiter / Phase (L)", back: "line (L) / phase / hot wire (US, umgangssprachlich)" },
@@ -257,10 +220,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "inst_3",
-    thema: "Installation",
-    titel: "Protection Devices",
-    icon: "🛡️",
+    id: "inst_3", thema: "Installation", titel: "Protection Devices", icon: "🛡️",
     levels: ["intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Leitungsschutzschalter (LS)", back: "circuit breaker  🔊  /ˈsɜː.kɪt ˌbreɪ.kər/" },
@@ -275,12 +235,9 @@ const LESSONS = [
     ],
   },
 
-  // ============ MEASUREMENT & TOOLS ============
+  // ============ MEASUREMENT ============
   {
-    id: "meas_1",
-    thema: "Measurement",
-    titel: "Meters & Measurements",
-    icon: "📊",
+    id: "meas_1", thema: "Measurement", titel: "Meters & Measurements", icon: "📊",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Multimeter", back: "multimeter  🔊  /ˈmʌl.tiˌmiː.tər/" },
@@ -296,10 +253,7 @@ const LESSONS = [
     ],
   },
   {
-    id: "meas_2",
-    thema: "Measurement",
-    titel: "Tools & Workshop",
-    icon: "🧰",
+    id: "meas_2", thema: "Measurement", titel: "Tools & Workshop", icon: "🧰",
     levels: ["beginner", "intermediate", "advanced", "expert"],
     exercises: [
       { type: "flashcard", front: "Schraubendreher", back: "screwdriver  🔊  /ˈskruːˌdraɪ.vər/" },
@@ -314,10 +268,8 @@ const LESSONS = [
       { type: "cloze", text: "You need a ___ to tighten the screws.", answer: "screwdriver" },
     ],
   },
-
 ];
 
-// Für globalen Zugriff im Browser
 window.APP_DATA = { LEVELS, LESSONS, SYMBOLS };
 
 })();
