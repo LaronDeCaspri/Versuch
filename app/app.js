@@ -24,6 +24,8 @@ const ICONS = {
   plug:    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 3v5H9v3a3 3 0 0 0 2 2.8V22h2v-8.2A3 3 0 0 0 15 11V8h-2V3h-2z"/></svg>',
   gauge:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 12 4-3"/></svg>',
   circuit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h3l1.5 3 3-6 1.5 3H18"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>',
+  speakerWave: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3z"/></svg>',
 };
 
 const CATEGORY_ICONS = {
@@ -148,6 +150,111 @@ function animateNumber(el, from, to, ms) {
 function render(html) {
   app.innerHTML = html;
   renderTopbar();
+}
+
+// ==============================================================
+// SPEECH – Web Speech API für englische Aussprache
+// Nutzt die lokal installierten OS-Stimmen, kein Netzwerk nötig.
+// ==============================================================
+const SPEECH_OK = typeof window !== "undefined" && "speechSynthesis" in window;
+let _voicesReady = false;
+if (SPEECH_OK) {
+  // Einige Browser laden Stimmen asynchron.
+  const markReady = () => { _voicesReady = true; };
+  if (speechSynthesis.getVoices().length) markReady();
+  speechSynthesis.addEventListener("voiceschanged", markReady);
+}
+
+function pickEnglishVoice() {
+  if (!SPEECH_OK) return null;
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) return null;
+  // Bevorzugt: lokale US- oder GB-Stimme, dann irgendeine Englisch-Stimme
+  return voices.find(v => v.lang === "en-US" && v.localService)
+      || voices.find(v => v.lang === "en-GB" && v.localService)
+      || voices.find(v => v.lang === "en-US")
+      || voices.find(v => v.lang === "en-GB")
+      || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"))
+      || null;
+}
+
+function speak(text, opts = {}) {
+  if (!SPEECH_OK || !text) return;
+  const doIt = () => {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    const utter = new SpeechSynthesisUtterance(String(text));
+    utter.lang  = opts.lang  || "en-US";
+    utter.rate  = opts.rate  ?? 0.92;
+    utter.pitch = opts.pitch ?? 1.0;
+    const voice = pickEnglishVoice();
+    if (voice) utter.voice = voice;
+    const btn = opts.btn;
+    if (btn) {
+      btn.classList.add("playing");
+      const stop = () => btn.classList.remove("playing");
+      utter.onend = stop;
+      utter.onerror = stop;
+    }
+    try { speechSynthesis.speak(utter); } catch (e) {}
+  };
+  if (_voicesReady || speechSynthesis.getVoices().length) {
+    doIt();
+  } else {
+    // Stimmen noch nicht geladen – kurz warten
+    const once = () => { doIt(); };
+    speechSynthesis.addEventListener("voiceschanged", once, { once: true });
+    setTimeout(once, 400);
+  }
+}
+
+// Extrahiert aus einem Flashcard-Back-Text das sprechbare englische Wort.
+// Beispiele:
+//   "voltage  🔊  /ˈvəʊl.tɪdʒ/\nBeispiel: ..."  →  "voltage"
+//   "volt – die Einheit ..."                      →  "volt"
+//   "LED (light-emitting diode)  🔊  /.../"       →  "LED, light-emitting diode"
+function extractSpokenEnglish(text) {
+  let s = String(text || "");
+  if (s.includes("🔊")) s = s.split("🔊")[0];
+  s = s.split(/\s[–—-]\s/)[0];
+  s = s.split("\n")[0];
+  s = s.replace(/\/[^\/]+\//g, "");           // IPA entfernen
+  s = s.replace(/\(([^)]+)\)/g, ", $1");      // Klammern als Appositionen
+  return s.trim();
+}
+
+// HTML-sicher attribut-escapen, damit onclick-Strings nicht zerbrechen.
+function escAttr(s) {
+  return String(s).replace(/[&<>"'`]/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"
+  }[c]));
+}
+
+// Ruft speak() mit dem data-say-Text eines Elements auf.
+function speakFromBtn(btn) {
+  const text = btn.getAttribute("data-say") || "";
+  speak(text, { btn });
+}
+
+// Rendert einen Speaker-Button in drei Größen: lg | md | sm
+function speakerBtn(text, variant = "md") {
+  const safe = escAttr(text);
+  const icon = variant === "lg" ? ICONS.speaker : ICONS.speakerWave;
+  return `<button type="button" class="speaker-btn speaker-${variant}"
+    data-say="${safe}" aria-label="Aussprechen: ${safe}"
+    onclick="event.stopPropagation(); speakFromBtn(this);">${icon}</button>`;
+}
+
+// Entscheidet, ob die Optionen einer MC/Match-Aufgabe englisch sind.
+function optionsAreEnglish(ex) {
+  if (ex.type === "match") return true;
+  if (ex.type !== "mc") return false;
+  const q = String(ex.question || "").toLowerCase();
+  if (q.includes("auf englisch")) return true;
+  if (q.includes("bedeutet")) return false;       // Optionen sind deutsche Erklärung
+  if (q.includes("auf deutsch")) return false;
+  // Englischsprachige Frage → Optionen sind englisch
+  if (/^(which|in a|what|how|the\s)/.test(q)) return true;
+  return false;
 }
 
 // -------- Konfetti + Animations-Helfer --------
@@ -452,8 +559,14 @@ let selectedValue = null;
 
 function renderMC(ex) {
   selectedIndex = null;
-  const opts = ex.options.map((o, i) =>
-    `<button class="option" data-idx="${i}" onclick="selectOption(${i})">${o}</button>`).join("");
+  const englishOpts = optionsAreEnglish(ex);
+  const opts = ex.options.map((o, i) => `
+    <div class="option" role="button" tabindex="0" data-idx="${i}"
+         onclick="selectOption(${i})"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption(${i});}">
+      <span class="option-text">${o}</span>
+      ${englishOpts ? speakerBtn(o, "sm") : ""}
+    </div>`).join("");
   return `
     <div class="exercise-card">
       <div>
@@ -467,8 +580,14 @@ function renderMC(ex) {
 
 function renderMatch(ex) {
   selectedIndex = null;
-  const opts = ex.options.map((o, i) =>
-    `<button class="option" data-idx="${i}" onclick="selectOption(${i})">${o}</button>`).join("");
+  // Match-Optionen sind immer englische Bauteil-Namen
+  const opts = ex.options.map((o, i) => `
+    <div class="option" role="button" tabindex="0" data-idx="${i}"
+         onclick="selectOption(${i})"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectOption(${i});}">
+      <span class="option-text">${o}</span>
+      ${speakerBtn(o, "sm")}
+    </div>`).join("");
   return `
     <div class="exercise-card">
       <div>
@@ -482,10 +601,11 @@ function renderMatch(ex) {
 }
 
 function renderFlashcard(ex) {
+  const spokenEn = extractSpokenEnglish(ex.back);
   return `
     <div class="exercise-card" style="background:transparent;border:0;box-shadow:none;padding:0;">
       <div class="exercise-instruction" style="text-align:center;">Karteikarte</div>
-      <div class="flashcard" id="fc" onclick="document.getElementById('fc').classList.toggle('flipped')">
+      <div class="flashcard" id="fc" data-en="${escAttr(spokenEn)}" onclick="flipFlashcard(event)">
         <div class="flashcard-inner">
           <div class="flashcard-face flashcard-front">
             <div class="front-label">Deutsch</div>
@@ -495,6 +615,10 @@ function renderFlashcard(ex) {
           <div class="flashcard-face flashcard-back">
             <div class="front-label" style="color:var(--accent-strong)">English</div>
             <div class="back-text">${ex.back}</div>
+            <div class="flashcard-speaker">
+              ${speakerBtn(spokenEn, "lg")}
+              <span class="speaker-label">Aussprechen</span>
+            </div>
           </div>
         </div>
       </div>
@@ -502,17 +626,36 @@ function renderFlashcard(ex) {
   `;
 }
 
+function flipFlashcard(ev) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest(".speaker-btn")) return;
+  const fc = document.getElementById("fc");
+  if (!fc) return;
+  const wasFlipped = fc.classList.contains("flipped");
+  fc.classList.toggle("flipped");
+  if (!wasFlipped) {
+    // Beim Aufdecken der englischen Seite: automatisch vorsprechen
+    const text = fc.getAttribute("data-en");
+    if (text) setTimeout(() => speak(text), 380);
+  } else {
+    try { speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
 function renderCloze(ex) {
   selectedValue = null;
+  const spokenPreview = ex.text.replace("___", "blank");
   return `
     <div class="exercise-card">
       <div>
         <div class="exercise-instruction">Lücke füllen</div>
         <div class="exercise-question" style="margin-top:6px;">Vervollständige den Satz</div>
       </div>
-      <p style="font-size:20px;line-height:1.5;color:var(--text);">
-        ${ex.text.replace("___", "<strong style=\"color:var(--primary);border-bottom:2px dashed var(--primary);padding-bottom:2px;\">_____</strong>")}
-      </p>
+      <div class="cloze-sentence">
+        <p style="font-size:20px;line-height:1.5;color:var(--text);flex:1;">
+          ${ex.text.replace("___", "<strong style=\"color:var(--primary);border-bottom:2px dashed var(--primary);padding-bottom:2px;\">_____</strong>")}
+        </p>
+        ${speakerBtn(spokenPreview, "md")}
+      </div>
       <input class="text-input" type="text" id="clozeInput" placeholder="Antwort eingeben"
              oninput="onTextInput(this)" onkeydown="if(event.key==='Enter')checkAnswer()" autocomplete="off" spellcheck="false" autofocus>
     </div>
@@ -580,9 +723,22 @@ function checkAnswer() {
     if (!correct) shakeExerciseCard();
   }
 
-  showFeedback(correct, correctText);
+  // Sprechbaren Text ermitteln (für Auto-Aussprache + Replay-Button)
+  let speakableAnswer = "";
+  if ((ex.type === "mc" || ex.type === "match") && optionsAreEnglish(ex)) {
+    speakableAnswer = ex.options[ex.correct];
+  } else if (ex.type === "cloze") {
+    speakableAnswer = ex.text.replace("___", ex.answer);
+  }
+
+  showFeedback(correct, correctText, speakableAnswer);
   updateAfterAnswer(correct);
   if (correct) launchConfetti("small");
+
+  // Lösung automatisch vorsprechen, sobald Feedback sichtbar ist
+  if (speakableAnswer) {
+    setTimeout(() => speak(speakableAnswer), 420);
+  }
 }
 
 function shakeExerciseCard() {
@@ -597,15 +753,22 @@ function normalize(s) {
   return String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function showFeedback(correct, correctText) {
+function showFeedback(correct, correctText, speakableAnswer = "") {
   const fb = document.getElementById("feedback");
   const iconSpan = `<span style="display:inline-flex;width:22px;height:22px;">${correct ? ICONS.check : ICONS.x}</span>`;
+  const replay = speakableAnswer
+    ? `<div class="feedback-replay">
+         ${speakerBtn(speakableAnswer, "md")}
+         <span>Nochmal anhören</span>
+       </div>` : "";
   fb.className = "feedback show " + (correct ? "correct" : "wrong");
   fb.innerHTML = correct
     ? `<div class="feedback-title">${iconSpan} Richtig! <span style="color:var(--amber-600)">+10 XP</span></div>
-       <div class="feedback-detail">Weiter so – volle Kraft voraus!</div>`
+       <div class="feedback-detail">Weiter so – volle Kraft voraus!</div>
+       ${replay}`
     : `<div class="feedback-title">${iconSpan} Nicht ganz.</div>
-       <div class="feedback-detail">Richtige Antwort: <strong>${correctText}</strong></div>`;
+       <div class="feedback-detail">Richtige Antwort: <strong>${correctText}</strong></div>
+       ${replay}`;
   const btn = document.getElementById("checkBtn");
   btn.textContent = "Weiter";
   btn.className = "btn " + (correct ? "btn-primary" : "btn-danger");
@@ -710,6 +873,7 @@ function hideModal() { document.getElementById("modal").classList.remove("show")
 Object.assign(window, {
   chooseLevel, startLesson, checkAnswer, selectOption,
   onTextInput, quitLesson, goHome, changeLevel, showLockedInfo,
+  speakFromBtn, flipFlashcard,
 });
 
 updateStreakAndHearts();
