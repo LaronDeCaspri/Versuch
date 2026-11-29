@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rautenzug – Schriftmuster</title>
+<style>
+@font-face{font-family:"Rautenzug";src:url("Rautenzug-Regular.woff2") format("woff2"),url("Rautenzug-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{--bg:#f6f3ec;--fg:#1c1b19;--mut:#6b675e;--acc:#c2410c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 16px 64px}
+.r{font-family:"Rautenzug",sans-serif}
+h1{font-size:clamp(56px,13vw,150px);line-height:1;margin:.2em 0;letter-spacing:.01em}
+.sub{color:var(--mut);max-width:60ch}
+section{margin-top:56px}
+h2{font:600 13px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.big{font-size:clamp(34px,6.4vw,64px);line-height:1.25;word-break:break-word}
+.t{font-size:22px;line-height:1.5;max-width:44ch}
+input{width:100%;font:inherit;font-family:"Rautenzug";font-size:40px;padding:12px 14px;border:2px solid var(--fg);background:#fff;color:var(--fg);border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.grid div{background:#fff;border:1px solid #ddd6c6;border-radius:6px;text-align:center;font-family:"Rautenzug";font-size:56px;line-height:1.7;padding-top:6px}
+pre{background:#1c1b19;color:#f6f3ec;padding:16px;border-radius:8px;overflow:auto;font-size:13px}
+@media (prefers-color-scheme:dark){:root{--bg:#161512;--fg:#f1ede3;--mut:#a39e90}.grid div{background:#211f1b;border-color:#3a362e}input{background:#211f1b}}
+</style>
+</head>
+<body><main>
+<p class="sub">Schriftmuster</p>
+<h1 class="r">Rautenzug</h1>
+<p class="sub">Eigenentwurf: A–Z, a–z, Ä Ö Ü ä ö ü ß. Jeder Buchstabe ist aus eigenen Mittellinien konstruiert. Markenzeichen sind die Rautenpunkte.</p>
+
+<section><h2>Alphabet</h2>
+<div class="big r">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>ÄÖÜ äöü ß</div></section>
+
+<section><h2>Fließtext</h2>
+<p class="t r">Über den sieben Bergen wächst ein Fuchs, der Äpfel größer als Öfen mag. Jörg zwängt quakend Vögel an die Büsche.</p></section>
+
+<section><h2>Selbst ausprobieren</h2>
+<input class="r" value="Größe Übung Äste Öl" aria-label="Text eingeben"></section>
+
+<section><h2>Alle Zeichen</h2><div class="grid" id="g"></div></section>
+
+<section><h2>Einbau</h2>
+<pre>@font-face {
+  font-family: "Rautenzug";
+  src: url("Rautenzug-Regular.woff2") format("woff2"),
+       url("Rautenzug-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+h1 { font-family: "Rautenzug", sans-serif; }</pre></section>
+</main>
+<script>document.getElementById('g').innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüß.,-:!?"].map(c=>`<div>${c}</div>`).join('')</script>
+</body></html>
