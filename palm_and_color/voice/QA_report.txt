@@ -1,0 +1,48 @@
+neu	en	r=1.0	extra=0	Meet Palm and Color. Digital designs, ready in seconds.
+neu	en	r=1.0	extra=0	Find it. Hundreds of ready-made designs, waiting for you.
+ok	en	r=0.91	extra=2	Edit it. Change every colour, with one tap.
+ok	en	r=1.0	extra=0	Add your own words, in Arabic or English.
+neu	en	r=0.84	extra=0	Download it. A transparent PNG, up to five thousand pixels.
+ok	en	r=0.75	extra=2	Visit Palm and Color dot com, and make it yours.
+ok	ar	r=0.98	extra=0	تعرّف على نخلة وألوان. تصاميم رقمية جاهزة في ثوانٍ.
+neu	ar	r=0.94	extra=0	اعثر عليه. مئات التصاميم الجاهزة بانتظارك.
+ok	ar	r=0.89	extra=1	عدّله. غيّر كل لون بنقرة واحدة.
+ok	ar	r=0.98	extra=0	أضف كلماتك الخاصة، بالعربية أو بالإنجليزية.
+ok	ar	r=0.88	extra=-2	حمّله. ملف بي إن جي شفاف، بدقة تصل إلى خمسة آلاف بكسل.
+neu	ar	r=0.61	extra=2	زوروا موقعنا بالم آند كولور دوت كوم، واجعلوه ملككم.
+ok	en	r=0.85	extra=2	Ramadan Kareem! Design your own greeting card.
+ok	en	r=0.97	extra=1	Lanterns, crescents and dates. Ready-made Ramadan designs.
+ok	en	r=0.99	extra=0	Change the colours to match your style.
+neu	en	r=1.0	extra=0	Then add your own greeting, in Arabic or English.
+ok	en	r=1.0	extra=0	Download instantly, and share it with the people you love.
+neu	en	r=0.68	extra=2	Ramadan designs at Palm and Color dot com.
+ok	ar	r=0.88	extra=2	رمضان كريم! صمّم بطاقة التهنئة الخاصة بك.
+ok	ar	r=0.97	extra=0	فوانيس وأهلّة وتمور. تصاميم رمضانية جاهزة.
+ok	ar	r=0.87	extra=0	غيّر الألوان بما يناسب ذوقك.
+ok	ar	r=0.94	extra=1	ثم اكتب تهنئتك بالعربية أو بالإنجليزية.
+ok	ar	r=1.0	extra=0	حمّلها فورًا، وشاركها مع أحبّائك.
+neu	ar	r=0.76	extra=2	تصاميم رمضان على بالم آند كولور دوت كوم.
+ok	en	r=1.0	extra=0	Why pick one design, when you can pick a whole mood?
+ok	en	r=0.99	extra=0	Mega Collections by colour. Brown, green, red and orange.
+neu	en	r=1.0	extra=0	One download. Many matching designs.
+neu	en	r=0.67	extra=2	Find your colour at Palm and Color dot com.
+ok	ar	r=1.0	extra=0	لماذا تختار تصميمًا واحدًا، وبإمكانك اختيار أجواء كاملة؟
+ok	ar	r=0.97	extra=0	مجموعات ضخمة حسب اللون: بنّي، وأخضر، وأحمر، وبرتقالي.
+ok	ar	r=0.91	extra=0	تحميل واحد، وتصاميم كثيرة متناسقة.
+neu	ar	r=0.68	extra=2	اختر لونك على بالم آند كولور دوت كوم.
+ok	en	r=1.0	extra=0	One design, endless ideas.
+ok	en	r=1.0	extra=0	Greeting cards, invitations, gift tags and social posts.
+neu	en	r=0.92	extra=2	Personal use and gifts are included. Selling products? Add the Business licence at checkout.
+neu	en	r=0.5	extra=2	Start at Palm and Color dot com.
+ok	ar	r=1.0	extra=0	تصميم واحد، وأفكار لا تنتهي.
+ok	ar	r=0.96	extra=0	بطاقات تهنئة، ودعوات، وبطاقات هدايا، ومنشورات للتواصل الاجتماعي.
+ok	ar	r=0.96	extra=0	الاستخدام الشخصي والهدايا مشمول. وللبيع على المنتجات، أضف الرخصة التجارية عند الدفع.
+ok	ar	r=0.76	extra=2	ابدأ الآن على بالم آند كولور دوت كوم.
+ok	en	r=1.0	extra=0	Design of the week: the Star-Cut Ramadan Lantern.
+neu	en	r=0.99	extra=0	Change every colour, until it matches your style.
+ok	en	r=0.99	extra=0	Download it as a transparent PNG, instantly.
+neu	en	r=0.54	extra=2	Find it at Palm and Color dot com.
+ok	ar	r=0.96	extra=0	تصميم الأسبوع: فانوس رمضان المنقوش بالنجوم.
+ok	ar	r=0.94	extra=0	غيّر كل لون، حتى يناسب ذوقك.
+ok	ar	r=0.81	extra=-2	حمّله فورًا بصيغة بي إن جي شفافة.
+neu	ar	r=0.7	extra=2	تجده على بالم آند كولور دوت كوم.
