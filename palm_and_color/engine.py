@@ -505,13 +505,30 @@ def read_wav(path):
 
 def vkey(lang, text): return hashlib.sha1(f"{lang}|{text}".encode("utf8")).hexdigest()[:16]
 
+def clean_voice(x, sr):
+    """Entfernt Klicks: kurze Ein-/Ausblendungen an Rand und an jeder Satzluecke (exakte Nullen)."""
+    x = x.copy(); n = int(0.012 * sr)
+    def fade_in(a):
+        m = min(n, len(x) - a)
+        if m > 0: x[a:a + m] *= np.linspace(0, 1, m)
+    def fade_out(b):
+        m = min(n, b)
+        if m > 0: x[b - m:b] *= np.linspace(1, 0, m)
+    z = np.concatenate([[0], (np.abs(x) < 1e-9).astype(int), [0]]); d = np.diff(z)
+    for st, en in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):
+        if en - st >= 0.2 * sr:
+            fade_out(st); fade_in(en)
+    fade_in(0); fade_out(len(x))
+    return np.concatenate([x, np.zeros(int(0.05 * sr))])
+
 def voice_for(lang, text, novoice):
     p = os.path.join(VOICE, vkey(lang, text) + ".wav")
     if novoice or not os.path.exists(p):
         if not novoice: print("FEHLT:", lang, text[:40])
         n = max(2.0, len(text.split()) * 0.48)
         return np.zeros(int(n * 24000)), 24000
-    return read_wav(p)
+    x, sr = read_wav(p)
+    return clean_voice(x, sr), sr
 
 T0 = {"cur": 0.0}
 CUR_COL = {"c": CYAN}
@@ -558,12 +575,6 @@ def make_audio(path, scenes, bounds, voices):
     def pluck(f, d=0.5, decay=9, amp=0.2, harm=0.35):
         x = np.arange(int(d * SR)) / SR; env = np.exp(-x * decay) * np.minimum(1, x * 600)
         return amp * env * (np.sin(2 * np.pi * f * x) + harm * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x))
-    def sweep(d, f0, f1, amp):
-        n = int(d * SR); x = np.arange(n) / SR
-        ph = 2 * np.pi * np.cumsum(np.linspace(f0, f1, n)) / SR
-        return amp * np.sin(np.pi * x / d) ** 2 * np.sin(ph)
-    def tick(a=0.02, k=0.004, seed=0):
-        n = int(a * SR); return np.random.default_rng(seed).standard_normal(n) * np.exp(-np.arange(n) / (k * SR))
     night = (C.theme == "night")
     chords = ([(45, [57, 60, 64, 69]), (41, [53, 57, 60, 65]), (48, [55, 60, 64, 67]), (43, [55, 59, 62, 67])] if night
               else [(48, [60, 64, 67, 72]), (45, [57, 60, 64, 69]), (41, [57, 60, 65, 69]), (43, [59, 62, 67, 71])])
@@ -573,30 +584,8 @@ def make_audio(path, scenes, bounds, voices):
         add(out, t, pluck(midi(root), 1.0, 3.5, 0.16, 0.2))
         for i in range(8):
             add(out, t + i * beat / 2, pluck(midi(notes[[0, 1, 2, 3, 2, 1, 2, 3][i]]), 0.4, 11, 0.07))
-        for h in range(4): add(out, t + h * beat + beat / 2, tick(0.03, 0.006, h + bar), 0.025)
         t += 4 * beat; bar += 1
-    # SFX
-    for i in range(1, len(scenes)): add(out, bounds[i] - 0.25, sweep(0.5, 300, 1800, 0.14))
-    for sc, b in zip(scenes, bounds):
-        s0 = b + 0.1; k = sc["kind"]
-        if k == "hero":
-            add(out, s0 + 0.25, pluck(midi(84), 0.6, 6, 0.2)); add(out, s0 + 0.25, pluck(midi(76), 0.6, 6, 0.16))
-        elif k in ("grid", "bundles", "usecases"):
-            for i in range(6 if k == "grid" else 4): add(out, s0 + 0.4 + i * 0.14, pluck(midi(72 + [0, 2, 4, 7, 9, 12][i]), 0.35, 10, 0.14))
-        elif k == "recolor":
-            for i in range(6):
-                add(out, s0 + 0.9 + i * 0.65, pluck(midi(76 + [0, 4, 7, 9, 12, 16][i]), 0.45, 8, 0.17)); add(out, s0 + 0.9 + i * 0.65, tick(0.02, 0.004, i), 0.1)
-        elif k == "type":
-            for c in range(24): add(out, s0 + 1.0 + c / 12, tick(0.02, 0.003, c + 20), 0.09 + 0.03 * (c % 3))
-            add(out, s0 + 2.9, pluck(midi(79), 0.8, 5, 0.2))
-        elif k == "download":
-            add(out, s0 + 1.3, pluck(midi(60), 0.2, 20, 0.22))
-            for i in range(10): add(out, s0 + 1.5 + i * 0.11, pluck(midi(67 + i), 0.15, 25, 0.06))
-            for i, n_ in enumerate([72, 76, 79, 84]): add(out, s0 + 2.6 + i * 0.08, pluck(midi(n_), 1.0, 4, 0.18))
-        elif k in ("license", "spotlight"):
-            add(out, s0 + 0.5, pluck(midi(79), 0.6, 6, 0.16)); add(out, s0 + 1.2, pluck(midi(84), 0.6, 6, 0.16))
-        elif k == "cta":
-            for i, n_ in enumerate([72, 76, 79, 84, 88]): add(out, s0 + 0.2 + i * 0.1, pluck(midi(n_), 1.2, 4, 0.15))
+    # Keine Effekte: nur Stimme + leise Hintergrundmusik
     # Stimme + Ducking
     duck = np.ones(len(out)); spans = []
     for (x, sr), b in zip(voices, bounds):
