@@ -13,6 +13,7 @@ Lokale Software, keine API, kein Konto: Python/Pillow/NumPy, ffmpeg, Chatterbox 
 | `engine.py` | Rendert Video, Musik (selbst synthetisiert), Ducking, Untertitel. |
 | `tts_job.py` | Erzeugt die Stimme aus den Texten in `content.py` → `voice/*.wav`. |
 | `tts_fix.py` | Prüft jede Zeile mit Whisper und erzeugt schlechte neu (Best-of-N). |
+| `tts_trim.py` | Schneidet das Rauschen/Kratzen, das Chatterbox nach jedem Satz anhängt, per Whisper-Wortzeiten ab (Originale in `voice_raw/`). |
 | `assets/` | Logo, Designs, Bundle-Cover, Schriften (alle von palmandcolor.com). |
 | `voice/` | Fertige Sprachdateien + `QA_report.txt`. |
 | `legacy/` | Erste Version des Promos (ohne Stimme). |
@@ -32,7 +33,7 @@ ffmpeg -i in.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 160k 
 2. Stimme neu erzeugen (einmalig Umgebung nötig):
    ```
    python3.11 -m venv tts && ./tts/bin/pip install chatterbox-tts faster-whisper
-   ./tts/bin/python tts_job.py && ./tts/bin/python tts_fix.py
+   ./tts/bin/python tts_job.py && ./tts/bin/python tts_fix.py && ./tts/bin/python tts_trim.py
    ```
    (lädt die freien Modelle einmalig von Hugging Face, ca. 3 GB)
 3. `python3 engine.py render weekly en` und `… ar`.

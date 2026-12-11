@@ -70,3 +70,7 @@ Jede der 48 Sprachzeilen wurde mit Whisper (MIT, lokal) abgehört. Anfangs hatte
 falsche Wörter; sie wurden mit anderen Zufallswerten neu erzeugt (`tts_fix.py`, Bericht in `voice/QA_report.txt`).
 Ergebnis: Alle inhaltlichen Zeilen bestehen. Übrig bleibt nur die ungefähre arabische Aussprache der Domain.
 Das ersetzt **nicht** das Anhören durch eine arabische Muttersprachlerin / einen Muttersprachler.
+
+
+## Nachtrag: Audio-Bereinigung
+Keine Soundeffekte mehr; Musik = leise, selbst synthetisierte Sinus-Pads/Plucks (keine Samples). Sprach-Nachlauf (Rauschen am Satzende) wird mit `tts_trim.py` entfernt.

@@ -1,6 +1,6 @@
 # Posten: Titel, Beschreibung, Kennzeichnung
 
-Alle Videos: Hochformat 1080×1920, 22–46 Sekunden, mit Sprecherstimme, Untertitel-Datei (`.srt`) liegt daneben.
+Alle Videos: Hochformat 1080×1920, 19–35 Sekunden, mit Sprecherstimme, Untertitel-Datei (`.srt`) liegt daneben.
 Hochladen als YouTube Short (unter 3 Minuten, Hochformat) – YouTube erkennt das automatisch.
 
 ## Vor jedem Upload (Pflicht)
@@ -14,16 +14,16 @@ Hochladen als YouTube Short (unter 3 Minuten, Hochformat) – YouTube erkennt da
 
 | Datei | Titel (Vorschlag) | Länge |
 |---|---|---|
-| `promo_en.mp4` | Find it. Edit it. Download it. – Editable digital designs | 39 s |
-| `promo_ar.mp4` | اعثر عليه. عدّله. حمّله. – تصاميم رقمية قابلة للتعديل | 46 s |
-| `ramadan_en.mp4` | Ramadan Kareem cards in 30 seconds – editable Ramadan designs | 36 s |
-| `ramadan_ar.mp4` | بطاقات رمضان كريم بسهولة – تصاميم رمضان قابلة للتعديل | 40 s |
-| `bundles_en.mp4` | Why pick one design? Pick a whole mood – Mega Collections | 26 s |
-| `bundles_ar.mp4` | لماذا تختار تصميمًا واحدًا؟ اختر أجواءً كاملة | 26 s |
-| `ideas_en.mp4` | One design, endless ideas – cards, invitations, gift tags | 26 s |
-| `ideas_ar.mp4` | تصميم واحد، وأفكار لا تنتهي | 32 s |
-| `weekly_en.mp4` | Design of the week: Star-Cut Ramadan Lantern | 23 s |
-| `weekly_ar.mp4` | تصميم الأسبوع: فانوس رمضان المنقوش بالنجوم | 24 s |
+| `promo_en.mp4` | Find it. Edit it. Download it. – Editable digital designs | 30 s |
+| `promo_ar.mp4` | اعثر عليه. عدّله. حمّله. – تصاميم رقمية قابلة للتعديل | 35 s |
+| `ramadan_en.mp4` | Ramadan Kareem cards in 30 seconds – editable Ramadan designs | 31 s |
+| `ramadan_ar.mp4` | بطاقات رمضان كريم بسهولة – تصاميم رمضان قابلة للتعديل | 32 s |
+| `bundles_en.mp4` | Why pick one design? Pick a whole mood – Mega Collections | 19 s |
+| `bundles_ar.mp4` | لماذا تختار تصميمًا واحدًا؟ اختر أجواءً كاملة | 22 s |
+| `ideas_en.mp4` | One design, endless ideas – cards, invitations, gift tags | 20 s |
+| `ideas_ar.mp4` | تصميم واحد، وأفكار لا تنتهي | 24 s |
+| `weekly_en.mp4` | Design of the week: Star-Cut Ramadan Lantern | 20 s |
+| `weekly_ar.mp4` | تصميم الأسبوع: فانوس رمضان المنقوش بالنجوم | 21 s |
 
 ## Beschreibungs-Vorlage
 EN:

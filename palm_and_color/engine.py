@@ -572,8 +572,12 @@ def make_audio(path, scenes, bounds, voices):
         s = int(t * SR)
         if s < 0 or s >= len(buf): return
         e = min(len(buf), s + len(sig)); buf[s:e] += g * sig[: e - s]
+    def pad(f, d=2.2, amp=0.05):
+        x = np.arange(int(d * SR)) / SR
+        env = (1 - np.exp(-x / 0.18)) * np.exp(-x * 1.1) * np.minimum(1, (d - x) / 0.2)
+        return amp * env * (np.sin(2 * np.pi * f * x) + 0.2 * np.sin(4 * np.pi * f * x))
     def pluck(f, d=0.5, decay=9, amp=0.2, harm=0.35):
-        x = np.arange(int(d * SR)) / SR; env = np.exp(-x * decay) * np.minimum(1, x * 600)
+        x = np.arange(int(d * SR)) / SR; env = np.exp(-x * decay) * (1 - np.exp(-x / 0.02))
         return amp * env * (np.sin(2 * np.pi * f * x) + harm * np.sin(4 * np.pi * f * x) + 0.12 * np.sin(6 * np.pi * f * x))
     night = (C.theme == "night")
     chords = ([(45, [57, 60, 64, 69]), (41, [53, 57, 60, 65]), (48, [55, 60, 64, 67]), (43, [55, 59, 62, 67])] if night
@@ -581,9 +585,9 @@ def make_audio(path, scenes, bounds, voices):
     beat = 0.5; t = 0.0; bar = 0
     while t < dur - 0.8:
         root, notes = chords[bar % 4]
-        add(out, t, pluck(midi(root), 1.0, 3.5, 0.16, 0.2))
+        add(out, t, pad(midi(root), 2.2, 0.05))
         for i in range(8):
-            add(out, t + i * beat / 2, pluck(midi(notes[[0, 1, 2, 3, 2, 1, 2, 3][i]]), 0.4, 11, 0.07))
+            add(out, t + i * beat / 2, pluck(midi(notes[[0, 1, 2, 3, 2, 1, 2, 3][i]]), 0.45, 8, 0.04))
         t += 4 * beat; bar += 1
     # Keine Effekte: nur Stimme + leise Hintergrundmusik
     # Stimme + Ducking
@@ -592,9 +596,9 @@ def make_audio(path, scenes, bounds, voices):
         if len(x) == 0: continue
         y = np.interp(np.arange(int(len(x) * SR / sr)) / SR * sr, np.arange(len(x)), x)
         st = b + LEAD; add(vox, st, y, 1.5); spans.append((st, st + len(y) / SR))
-    for a, e in spans: duck[int(max(0, a - 0.12) * SR):int((e + 0.25) * SR)] = 0.32
-    k = np.ones(int(0.12 * SR)) / int(0.12 * SR); duck = np.convolve(duck, k, mode="same")
-    mix = out * 0.55 * duck + vox
+    for a, e in spans: duck[int(max(0, a - 0.2) * SR):int((e + 0.3) * SR)] = 0.55
+    w = int(0.45 * SR); cs = np.cumsum(np.pad(duck, (w // 2, w - w // 2), mode="edge")); duck = (cs[w:w + len(duck)] - cs[:len(duck)]) / w
+    mix = out * 0.42 * duck + vox
     mix *= np.minimum(1, np.clip((dur - np.arange(len(mix)) / SR) / 1.0, 0, 1))
     mix /= max(1.0, np.abs(mix).max() / 0.9)
     pcm = (mix * 32767).astype(np.int16)
