@@ -1,0 +1,12 @@
+ok	en	r=1.0	extra=0	Meet Palm and Color. Digital designs, ready in seconds.
+neu	en	r=1.0	extra=0	Find it. Ready-made designs, and new ones all the time.
+ok	en	r=0.99	extra=0	Edit it. Change every colour, with one tap.
+ok	en	r=1.0	extra=0	Add your own words, in Arabic or English.
+ok	en	r=0.84	extra=0	Download it. A transparent PNG, up to five thousand pixels.
+ok	en	r=0.75	extra=2	Visit Palm and Color dot com, and make it yours.
+ok	ar	r=0.97	extra=0	تعرّف على نخلة وألوان. تصاميم رقمية جاهزة في ثوانٍ.
+neu	ar	r=0.86	extra=1	اعثر عليه. تصاميم جاهزة، وجديد يصل دائمًا.
+ok	ar	r=0.88	extra=1	عدّله. غيّر كل لون بنقرة واحدة.
+ok	ar	r=0.98	extra=0	أضف كلماتك الخاصة، بالعربية أو بالإنجليزية.
+ok	ar	r=0.8	extra=-2	حمّله. ملف بي إن جي شفاف، بدقة تصل إلى خمسة آلاف بكسل.
+neu	ar	r=0.61	extra=2	زوروا موقعنا بالم آند كولور دوت كوم، واجعلوه ملككم.
