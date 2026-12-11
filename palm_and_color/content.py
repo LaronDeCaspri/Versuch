@@ -181,6 +181,59 @@ VIDEOS = {
     },
 }
 
+
+# ---------------------------------------------------------------- HOME (Startseiten-Video, Figur "Palmy")
+# Keine Stueckzahlen, keine Bewertungen. Fakten stammen von palmandcolor.com/about.
+HOME_ORBIT = ["d1.png", "d3.png", "d5.png", "d6.png", "d8.png", "d2.png"]
+FRESH = ["d2.png", "r10293.png", "d4.png", "r10111.png", "d7.png", "r10179.png", "d8.png", "r10143.png"]
+VIDEOS["home"] = {
+    "theme": "bright",
+    "en": [
+        dict(kind="mascot", mood="wave", bubble=["Hi, I'm Palmy!", "Welcome to Palm and Color"], art=[],
+             voice="Hi, I'm Palmy! Welcome to Palm and Color."),
+        dict(kind="mascot", mood="talk", bubble=["An independent", "design shop from", "Saudi Arabia"], art=["d1.png", "d3.png"],
+             voice="We are an independent design shop from Saudi Arabia."),
+        dict(kind="recolor", head="EDIT IT.", sub="Built in layers: change every colour", design="d5.png",
+             voice="Every design is built in layers. Change every colour, right in your browser."),
+        dict(kind="type", head="YOUR WORDS.", sub="Arabic is written right to left, joined correctly", design="d4.png",
+             text1="Happy Birthday, Lina!", text2="عيد ميلاد سعيد",
+             voice="Add your own words. Arabic is written right to left, with the letters joined correctly."),
+        dict(kind="points", head="WHY US?", points=["Made for Arabic", "Try the editor first", "Clear price, clear licence"],
+             sub="Pay only when you download",
+             voice="Why us? Arabic done properly. Try the editor first, and pay only when you download. And a clear price with a clear licence."),
+        dict(kind="download", head="DOWNLOAD IT.", design="d8.png",
+             chips=["Transparent PNG", "Print quality", "Instant download"],
+             btn=["Download PNG", "Downloading…", "Done!"],
+             voice="Download a transparent PNG, in print quality, instantly."),
+        dict(kind="fresh", head="ALWAYS NEW.", sub="New designs arrive all the time", designs=FRESH, badge="NEW",
+             voice="And our collection keeps growing. New designs arrive all the time, so come back often."),
+        dict(kind="mascot", mood="cta", bubble=["See you soon at", "palmandcolor.com"], art=[], foot="Artwork is AI-generated or AI-assisted, and always labelled",
+             voice="See you soon at " + URL_EN + "!"),
+    ],
+    "ar": [
+        dict(kind="mascot", mood="wave", bubble=["أهلًا! أنا بالمي", "مرحبًا بك في نخلة وألوان"], art=[],
+             voice="أهلًا! أنا بالمي. مرحبًا بك في نخلة وألوان."),
+        dict(kind="mascot", mood="talk", bubble=["متجر سعودي مستقل", "للتصاميم الرقمية"], art=["d1.png", "d3.png"],
+             voice="نحن متجر سعودي مستقل للتصاميم الرقمية."),
+        dict(kind="recolor", head="عدّله", sub="مبنيّ على طبقات: غيّر كل لون", design="d5.png",
+             voice="كل تصميم مبنيّ على طبقات، فتغيّر كل لون مباشرة في متصفحك."),
+        dict(kind="type", head="كلماتك أنت", sub="عربي من اليمين إلى اليسار، بحروف متصلة", design="d4.png",
+             text1="عيد ميلاد سعيد يا لينا", text2="Happy Birthday, Lina!",
+             voice="أضف كلماتك الخاصة. والعربية تُكتب من اليمين إلى اليسار، بحروف متصلة بشكل صحيح."),
+        dict(kind="points", head="لماذا نحن؟", points=["مصمّم للعربية", "جرّب المحرر أولًا", "سعر واضح وترخيص واضح"],
+             sub="لا تدفع إلا عند التحميل",
+             voice="لماذا نحن؟ عربية مكتوبة بشكل صحيح. جرّب المحرر أولًا، ولا تدفع إلا عند التحميل. وسعر واضح مع ترخيص واضح."),
+        dict(kind="download", head="حمّله", design="d8.png",
+             chips=["بي إن جي شفاف", "جودة طباعة", "تحميل فوري"],
+             btn=["حمّل الملف", "جارٍ التحميل", "تم!"],
+             voice="حمّل ملف بي إن جي شفافًا، بجودة طباعة، وفورًا."),
+        dict(kind="fresh", head="دائمًا جديد", sub="تصاميم جديدة تصل طوال الوقت", designs=FRESH, badge="جديد",
+             voice="ومجموعتنا تكبر باستمرار. تصاميم جديدة تصل طوال الوقت، فعُد لزيارتنا دائمًا."),
+        dict(kind="mascot", mood="cta", bubble=["أراك قريبًا في", "palmandcolor.com"], art=[], foot="الأعمال الفنية بالذكاء الاصطناعي، ونذكر ذلك دائمًا",
+             voice="أراك قريبًا في " + URL_AR + "!"),
+    ],
+}
+
 def all_voice_lines():
     out = []
     for vid, v in VIDEOS.items():

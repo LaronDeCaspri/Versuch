@@ -1,0 +1,32 @@
+1
+00:00:00,550 --> 00:00:03,220
+Hi, I'm Palmy! Welcome to Palm and Color.
+
+2
+00:00:04,870 --> 00:00:07,580
+We are an independent design shop from Saudi Arabia.
+
+3
+00:00:09,230 --> 00:00:12,980
+Every design is built in layers. Change every colour, right in your browser.
+
+4
+00:00:14,830 --> 00:00:18,940
+Add your own words. Arabic is written right to left, with the letters joined correctly.
+
+5
+00:00:20,590 --> 00:00:27,180
+Why us? Arabic done properly. Try the editor first, and pay only when you download. And a clear price with a clear licence.
+
+6
+00:00:28,830 --> 00:00:31,740
+Download a transparent PNG, in print quality, instantly.
+
+7
+00:00:34,230 --> 00:00:38,760
+And our collection keeps growing. New designs arrive all the time, so come back often.
+
+8
+00:00:40,410 --> 00:00:42,460
+See you soon at palmandcolor.com!
+

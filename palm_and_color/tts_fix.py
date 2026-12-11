@@ -52,7 +52,9 @@ def main(max_attempts=6):
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     wm = WhisperModel("small", device="cpu", compute_type="int8")
     seen = set(); report = []
-    for lang, text in content.all_voice_lines():
+    only = os.environ.get("ONLY")  # z.B. ONLY=home -> nur die Zeilen dieses Videos pruefen
+    lines = [(l, sc["voice"]) for l in ("en", "ar") for sc in content.VIDEOS[only][l]] if only else content.all_voice_lines()
+    for lang, text in lines:
         k = tts_job.key(lang, text)
         if k in seen: continue
         seen.add(k)
@@ -78,7 +80,7 @@ def main(max_attempts=6):
         for f in os.listdir(tts_job.OUT):
             if f.startswith(f"_tmp_{k}"): os.remove(os.path.join(tts_job.OUT, f))
         report.append((lang, text, "neu", round(best[2], 2), best[3]))
-    with open(os.path.join(HERE, "voice", "QA_report.txt"), "w", encoding="utf8") as f:
+    with open(os.path.join(HERE, "voice", "QA_report_%s.txt" % (only or "all")), "w", encoding="utf8") as f:
         for lang, text, st, r, e in report: f.write(f"{st}\t{lang}\tr={r}\textra={e}\t{text}\n")
     print("QA FERTIG", flush=True)
 

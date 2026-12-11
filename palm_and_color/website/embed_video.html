@@ -1,0 +1,11 @@
+<!-- Startseiten-Video für palmandcolor.com. Dateien: videos/home_ar_wide.mp4 + videos/home_ar.mp4 (hochkant), analog _en. -->
+<!-- Autoplay nur stumm erlaubt; Nutzer starten mit Ton per Klick. poster = erstes Bild des Videos. -->
+<section aria-labelledby="home-video-title" style="max-width:960px;margin:2rem auto;padding:0 16px">
+  <h2 id="home-video-title">شاهدها في ٢٠ ثانية</h2>   <!-- EN: See how it works -->
+  <video controls playsinline preload="metadata" poster="/media/home_ar_poster.jpg" style="width:100%;border-radius:16px">
+    <source src="/media/home_ar_wide.mp4" type="video/mp4" media="(min-width: 700px)">
+    <source src="/media/home_ar.mp4" type="video/mp4">
+    <track kind="subtitles" src="/media/home_ar.vtt" srclang="ar" label="العربية" default>
+  </video>
+</section>
+<!-- Hinweis: preload="metadata" belastet die Ladezeit der Startseite nicht; die Datei wird erst beim Abspielen geladen. -->

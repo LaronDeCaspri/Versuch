@@ -478,9 +478,174 @@ def sc_cta(img, lt, t, sc):
     sub(img, l[1], lt, 1350, 54, TH()["a1"], 0.9)
     sub(img, l[2], lt, 1430, 44, TH()["ink"], 1.1)
 
-SCENES = dict(hero=sc_hero, grid=sc_grid, recolor=sc_recolor, type=sc_type, download=sc_download,
+
+# ------------------------------------------------------------------ Figur "Palmy" (selbst gezeichnet, keine fremden Rechte)
+TALK = {"a": 0.0}
+ENVS = []
+MW, MH = 760, 1000
+
+def _frond(d, ox, oy, ang, length, wmax, droop, col, rib, SS):
+    pts_l, pts_r, mid = [], [], []
+    a = math.radians(ang); dx, dy = math.sin(a), -math.cos(a)
+    nx, ny = -dy, dx
+    for k in range(25):
+        u = k / 24.0
+        bx = ox + dx * u * length + (1 if dx >= 0 else -1) * droop * u * u * length * 0.55 * abs(math.cos(a)) * 0
+        by = oy + dy * u * length + droop * u * u * length * 0.55
+        bx += (1 if dx >= 0 else -1) * 0.12 * u * u * length * abs(dx) * 0.0
+        w = wmax * (math.sin(math.pi * min(1, u * 1.05)) ** 0.7) * (1 - 0.15 * u)
+        pts_l.append(((bx + nx * w) * SS, (by + ny * w) * SS)); pts_r.append(((bx - nx * w) * SS, (by - ny * w) * SS))
+        mid.append((bx * SS, by * SS))
+    d.polygon(pts_l + pts_r[::-1], fill=col)
+    d.line(mid, fill=rib, width=int(5 * SS), joint="curve")
+
+def palmy(t, talk=0.0, mood="talk"):
+    """Gibt ein RGBA-Sprite (MW x MH) zurueck. talk = Mundoeffnung 0..1."""
+    SS = 2
+    im = Image.new("RGBA", (MW * SS, MH * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy = MW / 2, 440; bob = math.sin(t * 2.2) * 6
+    cy += bob
+    def E(x0, y0, x1, y1, **k): d.ellipse([x0 * SS, y0 * SS, x1 * SS, y1 * SS], **k)
+    def R(x0, y0, x1, y1, r, **k): d.rounded_rectangle([x0 * SS, y0 * SS, x1 * SS, y1 * SS], r * SS, **k)
+    # Bodenschatten
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([(cx - 220) * SS, 905 * SS, (cx + 220) * SS, 965 * SS], fill=(20, 24, 60, 70))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14 * SS)))
+    d = ImageDraw.Draw(im)
+    # hintere Wedel
+    cols = [(46, 150, 84), (66, 176, 98)]
+    ribs = [(30, 110, 62), (40, 130, 74)]
+    order = [(-78, 300, 0), (78, 300, 1), (-48, 340, 1), (48, 340, 0)]
+    for i, (a, L, c) in enumerate(order):
+        sway = math.sin(t * 1.6 + i * 1.3) * 5
+        _frond(d, cx, cy - 10, a + sway, L, 40, 0.9, cols[c], ribs[c], SS)
+    # Koerper
+    R(cx - 190, cy - 20, cx + 190, 930, 190, fill=(172, 108, 62))
+    for k, yy in enumerate([700, 770, 840]):
+        d.arc([(cx - 190) * SS, (yy - 40) * SS, (cx + 190) * SS, (yy + 40) * SS], 20, 160, fill=(138, 84, 46), width=int(8 * SS))
+    for (px, py, col) in [(cx - 90, 880, (0, 176, 240)), (cx + 20, 905, (255, 80, 160)), (cx + 100, 870, (255, 205, 40))]:
+        E(px - 24, py - 24, px + 24, py + 24, fill=col)
+    # Gesicht
+    E(cx - 150, cy + 60, cx + 150, cy + 330, fill=(255, 230, 196))
+    # Arme
+    wave = math.sin(t * 7) * 18 if mood == "wave" else 0
+    ay = cy + 330
+    d.line([((cx - 185) * SS, ay * SS), ((cx - 255) * SS, (ay + 90) * SS)], fill=(172, 108, 62), width=int(36 * SS))
+    E(cx - 285, ay + 68, cx - 225, ay + 128, fill=(255, 230, 196))
+    if mood == "wave":
+        ex, ey = cx + 270 + wave, ay - 150
+        d.line([((cx + 185) * SS, ay * SS), (ex * SS, ey * SS)], fill=(172, 108, 62), width=int(36 * SS))
+        E(ex - 32, ey - 52, ex + 32, ey + 6, fill=(255, 230, 196))
+    elif mood == "cta":
+        ex, ey = cx + 255, ay - 60 + math.sin(t * 3) * 10
+        d.line([((cx + 185) * SS, ay * SS), (ex * SS, ey * SS)], fill=(172, 108, 62), width=int(36 * SS))
+        E(ex - 32, ey - 40, ex + 32, ey + 22, fill=(255, 230, 196))
+    else:
+        d.line([((cx + 185) * SS, ay * SS), ((cx + 255) * SS, (ay + 90) * SS)], fill=(172, 108, 62), width=int(36 * SS))
+        E(cx + 225, ay + 68, cx + 285, ay + 128, fill=(255, 230, 196))
+    # vordere Wedel
+    for i, (a, L, c) in enumerate([(-18, 360, 0), (18, 360, 1), (0, 300, 0)]):
+        sway = math.sin(t * 1.6 + i * 2.1 + 1) * 4
+        _frond(d, cx, cy - 10, a + sway, L, 38, 0.7, cols[c], ribs[c], SS)
+    # Augen
+    blink = (t % 3.4) > 3.28
+    for sx in (-62, 62):
+        ex, ey = cx + sx, cy + 150
+        h = 6 if blink else 40
+        E(ex - 32, ey - h, ex + 32, ey + h, fill=WHITE, outline=(60, 40, 40), width=int(3 * SS))
+        if not blink:
+            E(ex - 17, ey - 22, ex + 17, ey + 20, fill=(40, 30, 50)); E(ex - 8, ey - 16, ex + 2, ey - 6, fill=WHITE)
+        d.arc([(ex - 34) * SS, (ey - 84) * SS, (ex + 34) * SS, (ey - 30) * SS], 200, 340, fill=(110, 70, 50), width=int(7 * SS))
+    E(cx - 128, cy + 196, cx - 74, cy + 236, fill=(255, 160, 170)); E(cx + 74, cy + 196, cx + 128, cy + 236, fill=(255, 160, 170))
+    # Mund
+    my = cy + 262; a = max(0.0, min(1.0, talk))
+    if a < 0.08 and mood != "cta":
+        d.arc([(cx - 44) * SS, (my - 28) * SS, (cx + 44) * SS, (my + 28) * SS], 15, 165, fill=(120, 50, 60), width=int(8 * SS))
+    else:
+        a = max(a, 0.35) if mood == "cta" and a < 0.35 else a
+        hgt = 10 + 62 * a; wd = 34 + 18 * a
+        E(cx - wd, my - hgt / 2, cx + wd, my + hgt / 2, fill=(120, 36, 56))
+        E(cx - wd * 0.6, my + hgt * 0.05, cx + wd * 0.6, my + hgt / 2 - 1, fill=(240, 110, 120))
+    return im.resize((MW, MH), Image.LANCZOS)
+
+def bubble(img, lines, lt, cy, size=84, col=None, delay=0.1):
+    p = ease_out_back((lt - delay) / 0.5)
+    if p <= 0: return
+    ls = []
+    for s in lines: ls += wrap(s, size, 820, "head" if is_ar(s) else "body")
+    bw, bh = 900, 70 + len(ls) * (size + 22)
+    sp = Image.new("RGBA", (bw + 100, bh + 200), (0, 0, 0, 0))
+    sh = Image.new("RGBA", sp.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle([50, 66, 50 + bw, 66 + bh], 60, fill=(10, 14, 40, 80))
+    sp.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)))
+    dd = ImageDraw.Draw(sp)
+    dd.rounded_rectangle([50, 50, 50 + bw, 50 + bh], 60, fill=WHITE)
+    dd.polygon([(50 + bw / 2 - 40, 49 + bh), (50 + bw / 2 + 40, 49 + bh), (50 + bw / 2, 49 + bh + 80)], fill=WHITE)
+    for j, ln in enumerate(ls):
+        c = col or (NAVY if j == 0 else TH()["a1"])
+        f = font_for(ln, size, "head" if is_ar(ln) else "body")
+        dd.text((50 + bw / 2, 50 + 35 + (j + 0.5) * (size + 22) - 4), disp(ln), font=f, fill=NAVY if j == 0 or len(ls) == 1 else c, anchor="mm")
+    put(img, sp, W / 2, cy, scale=p)
+
+def sc_mascot(img, lt, t, sc):
+    mood = sc["mood"]; talk = TALK["a"]
+    glow(img, W / 2, 1380, 520, TH()["a2"], 70)
+    if mood in ("wave", "cta"):
+        logo = load("logo.png"); p = ease_out_back(lt / 0.7)
+        put(img, fit(logo, 560), W / 2, 400, scale=p, rot=math.sin(t * 2) * 1.2)
+        by = 880
+    else:
+        by = 780
+        for i, nm in enumerate(sc.get("art", [])):
+            pp = ease_out_back((lt - 0.3 - i * 0.2) / 0.55)
+            put(img, design(nm, 330), W / 2 + (-1 if i == 0 else 1) * 270, 360 + math.sin(t * 2 + i) * 14, scale=pp, rot=math.sin(t * 1.4 + i) * 5)
+    bubble(img, sc["bubble"], lt, by, 76 if mood != "cta" else 88)
+    pm = ease_out_back((lt - 0.05) / 0.6)
+    put(img, palmy(t, talk, mood), W / 2, 1390, scale=0.88 * pm)
+    if sc.get("foot"):
+        fl = wrap(sc["foot"], 34, 900, "body")
+        for j, ln in enumerate(fl): txt(img, (W / 2, 612 + j * 42), ln, 34, TH()["sub"], "body", alpha=ease_out_cubic((lt - 1.0) / 0.5))
+    if mood == "cta": confetti(img, T0["cur"] + 0.6, t, 70, (W / 2, 1100), seed=9, cols=TH()["blobs"] + [YELLOW, PINK])
+
+def sc_points(img, lt, t, sc):
+    headline(img, sc["head"], lt, CUR_COL["c"], 270, 170)
+    cols = [GREEN, ORANGE, PINK]
+    for i, s in enumerate(sc["points"]):
+        p = ease_out_back((lt - 0.5 - i * 0.55) / 0.6)
+        if p <= 0: continue
+        y = 700 + i * 300
+        row = Image.new("RGBA", (960, 280), (0, 0, 0, 0)); d = ImageDraw.Draw(row)
+        row.alpha_composite(card_sprite(880, 200, 44), (-20, 0))
+        ix = 150 if not C.rtl else 810
+        d.ellipse([ix - 58, 140 - 58, ix + 58, 140 + 58], fill=cols[i % 3])
+        d.line([(ix - 26, 142), (ix - 6, 164), (ix + 30, 118)], fill=WHITE, width=13, joint="curve")
+        ls = wrap(s, 50, 560, "body")
+        for j, ln in enumerate(ls):
+            d.text((540 if not C.rtl else 430, 140 + (j - (len(ls) - 1) / 2) * 62), disp(ln), font=font_for(ln, 50), fill=NAVY, anchor="mm")
+        put(img, row, W / 2, y + 40, scale=p)
+    sub(img, sc["sub"], lt, 1640, 56, TH()["a1"], 2.3, "body")
+
+def sc_fresh(img, lt, t, sc):
+    headline(img, sc["head"], lt, CUR_COL["c"], 270, 170)
+    sub(img, sc["sub"], lt, 440, 50, TH()["sub"], 0.3)
+    ds = sc["designs"]; slots = 6
+    for i, nm in enumerate(ds):
+        slot = i % slots; t_in = 0.5 + i * 0.55
+        # alte Karte im Slot wird von der neuen ersetzt
+        nxt = (0.5 + (i + slots) * 0.55) if i + slots < len(ds) else 1e9
+        if lt < t_in or lt >= nxt: continue
+        p = ease_out_back((lt - t_in) / 0.5)
+        col, row = slot % 2, slot // 2
+        cx, cy = mx(300 + col * 480), 760 + row * 400
+        fy = math.sin(t * 2 + slot) * 8
+        put(img, card_sprite(380, 340), cx, cy + fy, scale=p)
+        put(img, design(nm, 270), cx, cy + fy - 4, scale=p, rot=math.sin(t * 1.6 + slot) * 2)
+        if lt - t_in < 1.4:
+            bp = ease_out_back((lt - t_in - 0.2) / 0.35)
+            put(img, pill_sprite(sc["badge"], 40, GOLD, NAVY, "body"), cx + (-1 if C.rtl else 1) * 130, cy - 170 + fy, scale=bp * 0.8, rot=-8)
+
+SCENES = dict(mascot=sc_mascot, points=sc_points, fresh=sc_fresh, hero=sc_hero, grid=sc_grid, recolor=sc_recolor, type=sc_type, download=sc_download,
               bundles=sc_bundles, usecases=sc_usecases, license=sc_license, spotlight=sc_spotlight, cta=sc_cta)
-MIN_DUR = dict(hero=3.6, grid=4.6, recolor=5.6, type=5.4, download=5.4, bundles=5.2, usecases=5.2,
+MIN_DUR = dict(mascot=3.6, points=7.5, fresh=6.0, hero=3.6, grid=4.6, recolor=5.6, type=5.4, download=5.4, bundles=5.2, usecases=5.2,
                license=5.2, spotlight=4.6, cta=4.4)
 
 # ------------------------------------------------------------------ WAV / Timeline
@@ -540,6 +705,12 @@ def build_timeline(vid, lang, novoice):
         x, sr = voice_for(lang, sc["voice"], novoice); voices.append((x, sr))
         dur = max(MIN_DUR[sc["kind"]], LEAD + len(x) / sr + 1.1)
         bounds.append(bounds[-1] + dur)
+    ENVS.clear()
+    for x, sr in voices:
+        hop = int(sr / FPS); n = len(x) // hop
+        e = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1)) if n else np.zeros(1)
+        e = np.clip(e / (np.percentile(e, 90) + 1e-9), 0, 1) if e.max() > 0 else e
+        e = np.convolve(e, np.ones(3) / 3, mode="same"); ENVS.append(e)
     return scenes, bounds, voices
 
 # ------------------------------------------------------------------ Frame
@@ -550,6 +721,8 @@ def frame(f, scenes, bounds):
     col = TH()["scene"][s % len(TH()["scene"])]
     CUR_COL["c"] = col; T0["cur"] = bounds[s]
     lt = max(0, t - bounds[s] - (0.1 if s > 0 else 0))
+    k = int((t - (bounds[s] + LEAD)) * FPS)
+    TALK["a"] = float(ENVS[s][k]) if ENVS and 0 <= k < len(ENVS[s]) else 0.0
     img = background(t, col)
     SCENES[sc["kind"]](img, lt, t, sc)
     for i in range(1, len(scenes)):

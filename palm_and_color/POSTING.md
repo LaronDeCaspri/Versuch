@@ -51,3 +51,13 @@ Hashtags bitte selbst gegenprüfen, ich habe sie nicht auf Reichweite getestet.
 ## Ehrliche Erwartung
 Ein gutes Video garantiert keine Reichweite. Die Videos sind sauber produziert und regelkonform, aber ohne Kanal-Reichweite,
 passenden Titel und regelmäßiges Posten wird kaum eines „viral“ gehen.
+
+
+## Startseiten-Video (home_*)
+| Datei | Zweck |
+|---|---|
+| `home_ar_wide.mp4` / `home_en_wide.mp4` | 16:9 mit unscharfem Rand, für Desktop auf der Startseite |
+| `home_ar.mp4` / `home_en.mp4` | 9:16, für Mobil-Startseite und Shorts/Reels (44 s EN, 54 s AR) |
+| `home_*_poster.jpg`, `home_*.vtt` | Vorschaubild und Untertitel (WebVTT) für den `<video>`-Tag |
+Einbau: `website/embed_video.html`. Figur „Palmy" ist selbst gezeichnet (Code in `engine.py`), also ohne fremde Rechte. Keine Stückzahlen, keine Bewertungen; Hinweis „KI-generiert oder KI-gestützt" steht im Schlussbild (wie auf der Seite).
+Shorts-Titel-Vorschlag EN: "Meet Palmy – editable designs from Saudi Arabia" · AR: "تعرّف على بالمي – تصاميم قابلة للتعديل من السعودية".
