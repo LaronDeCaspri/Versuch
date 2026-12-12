@@ -53,7 +53,9 @@ def main(max_attempts=6):
     wm = WhisperModel("small", device="cpu", compute_type="int8")
     seen = set(); report = []
     only = os.environ.get("ONLY")  # z.B. ONLY=home -> nur die Zeilen dieses Videos pruefen
-    lines = [(l, sc["voice"]) for l in ("en", "ar") for sc in content.VIDEOS[only][l]] if only else content.all_voice_lines()
+    lines = [(l, content.vtext(l, sc)) for l in ("en", "ar") for sc in content.VIDEOS[only][l]] if only else content.all_voice_lines()
+    lo = os.environ.get("LANG_ONLY")
+    if lo: lines = [(l, t) for l, t in lines if l == lo]
     for lang, text in lines:
         k = tts_job.key(lang, text)
         if k in seen: continue

@@ -74,3 +74,5 @@ Das ersetzt **nicht** das Anhören durch eine arabische Muttersprachlerin / eine
 
 ## Nachtrag: Audio-Bereinigung
 Keine Soundeffekte mehr; Musik = leise, selbst synthetisierte Sinus-Pads/Plucks (keine Samples). Sprach-Nachlauf (Rauschen am Satzende) wird mit `tts_trim.py` entfernt.
+
+Effekte (Whoosh, Bloop, Chime) werden im Code aus Rauschen und Sinuswellen erzeugt: keine Samples, keine Fremdrechte. Arabische Stimme: vokalisierter Eingabetext (Tashkeel) für klarere Hocharabisch-Aussprache; die Qualität bleibt von einem Muttersprachler zu prüfen.

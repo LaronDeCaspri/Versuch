@@ -42,3 +42,8 @@ ffmpeg -i in.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 160k 
 - Arabische Texte und Aussprache bitte von Muttersprachlern prüfen lassen.
 - Die Domain wird auf Arabisch nur ungefähr gesprochen, steht aber als Text im Bild.
 - Chatterbox ist seit August 2026 nicht mehr gepflegt (läuft weiter, bekommt aber keine Updates).
+
+
+## Audio (Stand: Tashkeel + weiche Effekte)
+- Arabische Sprache wird aus **vokalisiertem Text** erzeugt (`TASHKEEL` in `content.py`, Funktion `vtext`); Anzeige und SRT bleiben unvokalisiert. Neue arabische Zeilen: erst `TASHKEEL` ergänzen, dann `tts_job.py` → `LANG_ONLY=ar tts_fix.py` → `tts_trim.py`.
+- Effekte (selbst synthetisiert, leise): Übergangs-Whoosh, Farbwechsel-Bloop, Download-/Logo-Chime, „NEU"-Pops. Sie liegen nie in den ersten 0,8 s nach einem Satzende. Ohne Effekte rendern: `NOFX=1 python3 engine.py render <video> <en|ar>`.

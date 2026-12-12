@@ -702,7 +702,7 @@ LEAD = 0.55
 def build_timeline(vid, lang, novoice):
     scenes = content.VIDEOS[vid][lang]; bounds = [0.0]; voices = []
     for sc in scenes:
-        x, sr = voice_for(lang, sc["voice"], novoice); voices.append((x, sr))
+        x, sr = voice_for(lang, content.vtext(lang, sc), novoice); voices.append((x, sr))
         dur = max(MIN_DUR[sc["kind"]], LEAD + len(x) / sr + 1.1)
         bounds.append(bounds[-1] + dur)
     ENVS.clear()
@@ -762,7 +762,6 @@ def make_audio(path, scenes, bounds, voices):
         for i in range(8):
             add(out, t + i * beat / 2, pluck(midi(notes[[0, 1, 2, 3, 2, 1, 2, 3][i]]), 0.45, 8, 0.04))
         t += 4 * beat; bar += 1
-    # Keine Effekte: nur Stimme + leise Hintergrundmusik
     # Stimme + Ducking
     duck = np.ones(len(out)); spans = []
     for (x, sr), b in zip(voices, bounds):
@@ -771,7 +770,40 @@ def make_audio(path, scenes, bounds, voices):
         st = b + LEAD; add(vox, st, y, 1.5); spans.append((st, st + len(y) / SR))
     for a, e in spans: duck[int(max(0, a - 0.2) * SR):int((e + 0.3) * SR)] = 0.55
     w = int(0.45 * SR); cs = np.cumsum(np.pad(duck, (w // 2, w - w // 2), mode="edge")); duck = (cs[w:w + len(duck)] - cs[:len(duck)]) / w
-    mix = out * 0.42 * duck + vox
+    # Effekte: weich, ohne harte Einsaetze; nie in den 0,45 s direkt nach Satzende (dort entstand frueher der Eindruck von Klicken)
+    fx = np.zeros_like(out); rng = np.random.default_rng(5)
+    def safe(t):
+        for a, e in spans:
+            if e <= t < e + 0.8: return e + 0.8
+        return t
+    def whoosh(d=0.6, amp=0.055):
+        n = int(d * SR); u = np.arange(n) / n; nz = rng.standard_normal(n); y = np.zeros(n); s = 0.0
+        al = 0.02 + 0.22 * np.sin(np.pi * u) ** 2
+        for i in range(n): s += al[i] * (nz[i] - s); y[i] = s
+        y /= (np.abs(y).max() + 1e-9)
+        return amp * y * np.sin(np.pi * u) ** 2
+    def bloop(f, d=0.26, amp=0.045):
+        x = np.arange(int(d * SR)) / SR; u = x / d; ph = 2 * np.pi * np.cumsum(f * (1 + 0.5 * u)) / SR
+        return amp * np.sin(ph) * (1 - np.exp(-x / 0.012)) * np.exp(-x * 11) * np.minimum(1, (d - x) / 0.03)
+    def chime(f=1046.5, amp=0.035):
+        out_ = np.zeros(int(1.3 * SR))
+        for k_, r in enumerate([1.0, 1.26, 1.5, 2.0]):
+            x = np.arange(int(0.9 * SR)) / SR; s = amp * np.sin(2 * np.pi * f * r * x) * (1 - np.exp(-x / 0.01)) * np.exp(-x * 4.5) * np.minimum(1, (0.9 - x) / 0.1)
+            o = int(k_ * 0.07 * SR); out_[o:o + len(s)] += s
+        return out_
+    for i in range(1, len(scenes)):
+        add(fx, bounds[i] - 0.3, whoosh())
+    for s_i, sc in enumerate(scenes):
+        t0 = bounds[s_i] + (0.1 if s_i > 0 else 0)
+        if sc["kind"] == "recolor":
+            for k_ in range(1, 6): add(fx, safe(t0 + 0.9 + k_ * 0.65 + 0.1), bloop(520 * 1.12 ** k_))
+        if sc["kind"] == "download": add(fx, safe(t0 + 2.6), chime(), 1.0)
+        if sc["kind"] == "hero" and sc.get("art") == "logo": add(fx, safe(bounds[s_i] + 0.35), chime(784), 1.0)
+        if sc["kind"] == "mascot" and sc.get("mood") == "cta": add(fx, safe(bounds[s_i] + 0.6), chime(784), 1.0)
+        if sc["kind"] == "fresh":
+            for j in range(len(sc["designs"])): add(fx, safe(t0 + 0.5 + j * 0.55), bloop(660 + 40 * (j % 4), 0.2, 0.03))
+    if os.environ.get("NOFX") == "1": fx[:] = 0  # Effekte abschaltbar: NOFX=1 python3 engine.py render ...
+    mix = out * 0.42 * duck + vox + fx
     mix *= np.minimum(1, np.clip((dur - np.arange(len(mix)) / SR) / 1.0, 0, 1))
     mix /= max(1.0, np.abs(mix).max() / 0.9)
     pcm = (mix * 32767).astype(np.int16)
