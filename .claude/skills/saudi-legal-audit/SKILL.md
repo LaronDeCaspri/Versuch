@@ -31,6 +31,10 @@ Prüfe und frage nach, wenn aus dem Repo nicht ersichtlich:
 
 Realistische Durchsetzungswege in KSA nennen (nicht nur "Abmahnung" im deutschen Sinn, die es dort so nicht gibt): Behördenverfahren (z. B. SDAIA, Handelsministerium, GCAM, CST), Sperrung der Seite für saudische Nutzer, Strafanzeige, Zivilklage, Zahlungs-/Hosting-Sperren.
 
+**Live-Seite statt Repo:** Der Nutzer meint oft eine Live-Domain, nicht das offene Repo. Frag nach der URL, bevor du das Repo als "die Website" behandelst. Ist die Domain im Netz der Sitzung gesperrt (HTTP 403 / ENOTFOUND vom Proxy), schlage die Freigabe über `update_environment` vor und rufe die Seite dann per `curl -A "Mozilla/5.0"` ab (Rechtsseiten: `/impressum`, `/privacy`, `/terms`, `/refund-policy`, `/cookie-policy`, `/license`, `robots.txt`, Sitemap, Kategorieseiten). Prüfe auch die HTTP-Header (CSP, HSTS, Set-Cookie).
+
+**Sitz des Betreibers:** Sitzt der Betreiber in KSA, gilt KSA-Recht als Heimatrecht (Registrierung, Lizenz, Steuer, Anbieterkennzeichnung) und nicht nur als Auslandsrisiko. Das verschiebt die Schwerpunkte nach A/C/D der Checkliste.
+
 ### Phase 1 — Live-Recherche (Pflicht, jedes Mal)
 
 Lies `references/research-protocol.md` und führe es aus. Kurzfassung: aktuelle Fassung der einschlägigen Gesetze und Verordnungen bei den offiziellen Quellen suchen, Änderungen der letzten 24 Monate, neue Entwürfe, Behördenleitlinien, Durchsetzungsfälle und Sanktionen, Marktpraxis vergleichbarer Anbieter. Notiere pro Quelle URL, Abrufdatum, Stand des Textes. Ist eine Quelle nicht erreichbar (Netz-Allowlist!), sag das und stufe betroffene Aussagen herunter.
