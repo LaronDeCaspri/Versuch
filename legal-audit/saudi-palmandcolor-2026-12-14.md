@@ -5,9 +5,9 @@
 ## 0. Unbequemste Erkenntnis
 1. **Die Rechtsgrundlage Ihres Shops wechselt gerade.** Der Ministerrat hat am 10.11.2026 ein neues Verbraucherschutzgesetz beschlossen, das nach Presseberichten das E-Commerce-Gesetz (2019) ersetzt (Bußgelder bis SAR 8 Mio., bis 2 Jahre Haft). Ihre AGB und Rückgaberegeln berufen sich ausdrücklich auf das alte E-Commerce-Gesetz. `[Wahrscheinlich]`
 2. **Sie belegen selbst auf jeder Rechtsseite, dass kein Anwalt geprüft hat** („مسودة عمل … لم تتم مراجعتها من قبل محامٍ سعودي مرخّص“). Im Streitfall ist das ein Beleg für fehlende Sorgfalt. `[Sicher]` (Fakt: Hinweis steht auf Impressum, Datenschutz, AGB, Rückgabe, Cookies, Lizenz)
-3. **Ich kann nicht belegen, dass Ihre Freelancer-Lizenz (FL-666518193) einen Online-Shop für den Verkauf digitaler Güter abdeckt.** Das Handelsministerium verlangt nach Pressestand die Registrierung von E-Stores über business.sa und hat Online-Shops gesperrt. `[Vermutung]` — das ist der Punkt mit dem größten Schaden, wenn er falsch ist (Sperrung statt Abmahnung).
+3. **Freelancer-Dokument statt Handelsregister ist ein anerkannter Weg, aber nur unter Bedingungen** (siehe F1). Ein offizieller Hinweis von Handelsministerium und Arbeitsministerium nennt „Registrierungszertifikat oder Freelancer-Lizenz“ als zulässig, ist aber älter. Entscheidend ist, dass die eingetragene Tätigkeit zu Ihrem Shop passt und der Shop bei business.sa verifiziert ist. Das habe ich nicht gesehen. `[Wahrscheinlich]`
 
-**Gesamtrisiko: MITTEL, mit zwei möglichen HOCH-Punkten (F1, F2).** Belegt/Wahrscheinlich/Vermutung: 6 / 8 / 4 (grob).
+**Gesamtrisiko: MITTEL (aktualisiert nach Ihren Antworten: Freelancer, 0 SAR Umsatz, KI→SVG, keine SDAIA-Registrierung). Ein HOCH-Punkt bleibt: F2.** Belegt/Wahrscheinlich/Vermutung: 6 / 8 / 4 (grob).
 
 ## 1. Fakten zur Seite (geprüft am 14.12.2026)
 - Arabisch-first (`lang=ar dir=rtl`), Weiterleitung `/` → `/ar`, Englisch unter `/en`. Arabisch ist laut AGB maßgeblich.
@@ -31,13 +31,13 @@
 
 ## 3. Befunde (nach Schwere)
 
-**F1 — HOCH — Shop-Registrierung/Lizenz unklar.** Fundstelle: `/ar/impressum` (nur Freelancer-Nr., keine Händler-/Lizenznummer). Grundlage: E-Commerce-Registrierungspflicht (Handelsministerium). Folge: Sperrung, Bußgeld, Verlust des Zahlungsdienstleisters. Fix: schriftlich beim Handelsministerium/Saudi Business Center klären lassen, ob Freelancer-Dokument genügt oder CR + E-Store-Eintrag nötig ist; Nummer auf der Seite anzeigen. Restrisiko: bleibt, bis die Behörde bestätigt. `[Vermutung]`
+**F1 — MITTEL (zuvor HOCH) — Freelancer-Weg: Bedingungen ungeprüft.** Fundstelle: `/ar/impressum`. Sekundärquellen und ein älterer Ministeriumshinweis: Mit Freelancer-Dokument darf online verkauft werden, wenn es keinen eigenen Laden/keine eigene Firma gibt; bei eigener Betriebsstruktur zusätzlich Handelsregister. Offen: (a) deckt die eingetragene Tätigkeit den Verkauf digitaler Designs, (b) ist der Shop bei business.sa verifiziert und die Nummer sichtbar, (c) saudisches Bankkonto, (d) Freelancer-Dokument ist nur 1 Jahr gültig (Ablaufdatum prüfen). Fix: auf freelance.sa/business.sa Tätigkeit und Verifizierung prüfen, schriftlich bestätigen lassen. `[Wahrscheinlich]` Weg zulässig, `[Vermutung]` Details.
 
 **F2 — HOCH — Gesetzesgrundlage wechselt.** Fundstelle: AGB §9, Rückgabeseite („نظام التجارة الإلكترونية“). Folge: ab Inkrafttreten (Schätzung: Mai/Juni 2027, abhängig von Gazette-Datum) falsche Rechtsverweise, evtl. strengere Pflichten (Aufzeichnung, Werberegeln). Fix: nach Prüfung des Gesetzestextes AGB, Rückgabe, Zustimmungs-Checkbox neu formulieren; Kalendertermin setzen. `[Wahrscheinlich]`
 
-**F3 — MITTEL/HOCH — KI-generierte Designs verkauft als lizenzierbare Werke.** Fundstelle: AGB §7/§10, `/ar/license`. Risiko: (a) Rechte an rein KI-erzeugten Bildern ggf. nicht schutzfähig, Sie drohen mit „Ansprüchen und Rechtsschritten“ bei unlizenzierter Nutzung (Irreführungsrisiko); (b) KI-Ausgaben können Rechte Dritter verletzen (Marken, bekannte Figuren, Stile) — das Gesetz seit 12.08.2026 ist neu, Praxis fehlt. Positiv: Ihre Texte räumen die Schutzlücke ehrlich ein. Fix: Drohformulierungen entschärfen; je Design Herkunft/menschlichen Anteil dokumentieren; Prüfprozess auf Rechte Dritter (Reverse-Image-Suche) einführen; Warnhinweis „KI-generiert“ sichtbar pro Design. `[Wahrscheinlich]`
+**F3 — MITTEL — KI-Designs: Schutzfähigkeit und Quellenrechte.** Fundstelle: AGB §7/§10, `/ar/license`. Ihr Ablauf (KI-PNG → Vektorisierung zu SVG → Bearbeitung) hilft: Nach SAIP-Leitlinie (Juni 2025, unverbindlich) können KI-gestützte Werke mit genügend menschlichem Anteil eher geschützt sein, rein autonom erzeugte nicht. **Automatisches Nachzeichnen allein ist vermutlich kein schöpferischer Anteil.** Der Umfang Ihrer Bearbeitung entscheidet. `[Wahrscheinlich]` Weitere Risiken: (a) **Nutzungsbedingungen des KI-Tools**: Ist kommerzielle Nutzung und Weiterlizenzierung der Ausgaben in Ihrem Tarif erlaubt? Nicht geprüft, ein häufiger Stolperstein. (b) KI-Ausgaben können Rechte Dritter verletzen (Marken, Figuren, Stile). (c) Drohformulierungen in der Lizenz bei unlizenzierter Nutzung. Fix: Tool + Tarif + AGB des Anbieters dokumentieren; je Design Quell-PNG, Prompt, vorher/nachher-SVG archivieren; Rückwärts-Bildsuche; Drohtext entschärfen.
 
-**F4 — MITTEL — Datenschutz-Registrierung und Auslandstransfer.** Fundstelle: `/ar/privacy`. Prüfen: SDAIA-Registrierung als Verantwortliche (SDAIA sendet seit 07/2026 Verifikationsformulare), DPO-Pflicht (Entwurf verschiebt Regeln in die Verordnung), Rechtsgrundlage je Auslandsübermittlung (Cloudflare USA, Brevo FR). Behauptung „keine Kundendaten an Gemini/DeepL/OpenRouter“ muss technisch belegbar sein, sonst falsche Erklärung. Folge: Bußgeld bis SAR 5 Mio. (Obergrenze, kein Normalfall für Kleinstbetriebe `[Vermutung]`). `[Wahrscheinlich]`
+**F4 — MITTEL (Pflicht ungeklärt) — SDAIA-Registrierung und Auslandstransfer.** Registrierungspflicht trifft nach Sekundärquellen u. a. Verantwortliche, deren Hauptgeschäft Datenverarbeitung ist, oder die sensible Daten verarbeiten, sowie Personen, die Daten über den privaten Zweck hinaus verarbeiten; eine Kleinstbetrieb-Ausnahme fand ich nicht, die Kriterien werden gerade per Entwurf geändert (Stand unverifiziert). Ihr Hauptgeschäft ist Designverkauf, nicht Datenverarbeitung: Pflicht daher `[Vermutung]` eher nein, aber nicht sicher; Foto-Upload (Hintergrundentfernung) kann Gesichtsdaten betreffen. Dass Sie das PDPL kannten (die Erklärung zitiert es), aber nicht die Registrierung, ist nachholbar: sofort prüfen lassen, bei Pflicht registrieren. Unabhängig davon prüfen: Rechtsgrundlage für Auslandsübermittlung (Cloudflare USA, Brevo FR); Behauptung „keine Kundendaten an Gemini/DeepL/OpenRouter“ technisch belegen. Bußgeld bis SAR 5 Mio. ist Obergrenze. `[Wahrscheinlich]`
 
 **F5 — MITTEL — Entwurfshinweis auf allen Rechtsseiten.** Fix: Anwalt prüfen lassen, dann Hinweis entfernen. Bis dahin Risiko offen sichtbar. `[Sicher]` (Fakt), Bewertung `[Wahrscheinlich]`
 
@@ -47,7 +47,7 @@
 
 **F8 — MITTEL/NIEDRIG — Widersprüche in der Datenschutzerklärung.** Aufbewahrung: Rechnungen „mindestens 6 Jahre“ vs. „10 Jahre“; E-Mails „bis 24 Monate“ vs. Geschäftskorrespondenz „10 Jahre“. Meta-Abschnitt verweist auf DSGVO Art. 26 und Meta Ireland für „Besucher in Europa“, obwohl nur KSA-Kunden beliefert werden (Vorlagenrest). Widersprüche untergraben Transparenzpflichten. Fix: vereinheitlichen. `[Sicher]` (Fakt)
 
-**F9 — NIEDRIG — Umsatzsteuer.** AGB: „nicht USt-registriert“. Gilt nur unter SAR 375.000/Jahr. Fix: Umsatz laufend überwachen; bei Überschreitung registrieren, Preise inkl. 15 % neu ausweisen, E-Rechnung prüfen (Schwelle/Wave unklar). `[Wahrscheinlich]`
+**F9 — NIEDRIG — Umsatzsteuer.** Umsatz bisher 0 SAR (Ihre Angabe): Keine USt-Pflicht, keine E-Rechnung. AGB: „nicht USt-registriert“ stimmt, gilt nur unter SAR 375.000/Jahr. Fix: Umsatz laufend überwachen; bei Überschreitung registrieren, Preise inkl. 15 % neu ausweisen, E-Rechnung prüfen (Schwelle/Wave unklar). `[Wahrscheinlich]`
 
 **F10 — NIEDRIG — Inhalte.** Katalog (Heimat, Familie, Spiele, Humor, Feiertage) unproblematisch; Ihre AGB schließen Staatswappen, Flagge, religiöse Texte aus. Offen: „Palme“-Motive (3 Designs) dürfen nicht mit gekreuzten Schwertern das Staatswappen nachbilden; „Halbmond und Sterne“ (11 Designs), „Arabische Kalligrafie“ auf religiöse Schriftzüge prüfen. Bilder habe ich **nicht** angesehen. `[Vermutung]`
 
@@ -60,13 +60,12 @@
 - Ob Ihre Zahlungsabwicklung (Moyasar-Vertrag) Vorgaben an Ihre Shop-Registrierung stellt.
 
 ## 5. Fragen an Sie
-1. Welches Dokument genau erlaubt den Shop-Betrieb (Freelancer-Dokument, CR, E-Store-Eintrag)? Wer hat bestätigt, dass es reicht?
-2. Wie hoch ist der Jahresumsatz bisher?
-3. Wie werden die Designs erzeugt (Modell, Prompts, menschliche Nacharbeit)? Gibt es Prüfungen gegen Rechte Dritter?
-4. Sind Sie bei SDAIA als Verantwortliche registriert?
+**Beantwortet:** Freelancer-Dokument (kein Handelsregister); Umsatz 0 SAR; Designs: KI-PNG → SVG → Bearbeitung; keine SDAIA-Registrierung.
+**Noch offen:** (1) Welche Tätigkeit steht auf dem Freelancer-Dokument, bis wann gilt es, ist der Shop bei business.sa verifiziert? (2) Welches KI-Tool und welcher Tarif, und erlaubt er kommerzielle Weiterlizenzierung? (3) Wie viel Handarbeit steckt im SVG-Schritt je Design? (4) Gibt es Kunden-Konten/Newsletter-Anmeldungen oder ist noch niemand registriert?
 
 ## 6. Maßnahmenplan
-1. Diese Woche: F1 klären (Anruf Handelsministerium 1900 / business.sa), Anwalt für Rechtstexte beauftragen (F2, F4, F5).
+0. **Vorteil jetzt:** Bei 0 Umsatz und (vermutlich) kaum Kundendaten ist das der günstigste Zeitpunkt, alles vor dem Verkaufsstart sauberzuziehen.
+1. Diese Woche: F1 klären (freelance.sa Tätigkeit, business.sa-Verifizierung, Anruf Handelsministerium 1900), KI-Tool-Bedingungen lesen (F3), Anwalt für Rechtstexte beauftragen (F2, F4, F5).
 2. 30 Tage: F3 (Wortlaut, Herkunftsdokumentation), F6, F8, F7.
 3. Vor Inkrafttreten des neuen Gesetzes: AGB/Rückgabe umstellen; Gazette-Datum prüfen.
 4. Laufend: Umsatz (F9), Konsultationsergebnis PDPL-Verordnung, SAIP-Guidance zu KI.
