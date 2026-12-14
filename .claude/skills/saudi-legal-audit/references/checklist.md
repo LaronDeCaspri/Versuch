@@ -54,6 +54,7 @@ Je Punkt: Ergebnis (Verstoß/Lücke/Unklar/Unbedenklich/Nicht anwendbar) + Funds
 - [ ] Bild-, Font-, Icon-, Code-Lizenzen (Fremdbilder von externem Host!), Quellenangaben
 - [ ] Marken (eigene Registrierung in KSA/GCC? Kollisionsrisiko mit lokalen Marken), Domain/Name
 - [ ] Software-Lizenzen (GSAP o. ä.) und Bedingungen
+- [ ] **KI-Werkzeuge:** AGB/Datenschutz des genutzten KI-Anbieters lesen: Wer hält die Rechte an den Ausgaben? Ist kommerzielle Nutzung/Weiterlizenzierung ausdrücklich erlaubt (Tarif!)? Welches Modell steckt dahinter? Freistellung bei Rechtsverletzungen? Schweigen der AGB = ungeklärt, nicht erlaubt
 
 ## H. Sicherheit (NCA, PDPL Sicherheitspflichten)
 - [ ] TLS, HSTS, Security-Header, CSP, Sub-Resource-Integrity
