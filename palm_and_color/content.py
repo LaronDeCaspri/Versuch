@@ -235,6 +235,60 @@ VIDEOS["home"] = {
 }
 
 
+# ---------------------------------------------------------------- EXPERIENCE (Startseiten-Video ohne Figur, 3 Formate)
+# Daten (Kategorien, Designs, Kollektionen, Mockups, Lizenz-/Rueckerstattungs-Aussagen) stammen von palmandcolor.com (fetch_site.py).
+VIDEOS["experience"] = {
+    "theme": "bright",
+    "en": [
+        dict(kind="x_open", title="Find it. Edit it. Download it.", sub="Digital designs from Saudi Arabia",
+             voice="Every design is a starting point. Make it yours."),
+        dict(kind="x_browse", head="FIND IT.", sub="By theme, by colour, or as a whole collection",
+             voice="Browse by theme, by colour, or by whole collections."),
+        dict(kind="x_edit", head="EDIT IT.", sub="Every colour, live in your browser",
+             voice="Open any design in the online editor. Change every colour, and watch it update live."),
+        dict(kind="x_text", head="YOUR WORDS.", sub="Arabic right to left, letters joined correctly",
+             text1="Happy Birthday, Lina!", text2="عيد ميلاد سعيد يا لينا",
+             voice="Add your own words, in Arabic or English. Arabic is written right to left, with the letters joined correctly."),
+        dict(kind="x_products", head="SEE IT.", sub="Preview on a T-shirt, a mug or a bottle", foot="Visual example only. No physical product is sold.",
+             voice="Preview it on a T-shirt, a mug or a bottle, before you decide."),
+        dict(kind="x_download", head="DOWNLOAD IT.", sub="Pay only when you download",
+             chips=["Transparent PNG", "5000 px · 400 DPI", "Instant download"], btn=["Download PNG", "Downloading…", "Done!"],
+             voice="When you love it, download a transparent PNG, up to five thousand pixels, in print quality. You pay only when you download."),
+        dict(kind="x_trust", head="CLEAR TERMS.", sub="",
+             lines=["Private licence included in the price", "Business licence for selling printed products", "Faulty file? We fix it or refund you"],
+             voice="The price includes a private licence. Want to sell printed products? Add the business licence. And if a file is faulty, we fix it or refund you."),
+        dict(kind="x_fresh", head="ALWAYS NEW.", sub="New designs arrive all the time", badge="NEW",
+             foot="Artwork is AI-generated or AI-assisted, and always labelled.",
+             voice="And new designs arrive all the time."),
+        dict(kind="x_cta", title="palmandcolor.com", sub="Find it. Edit it. Download it.",
+             voice="Find it. Edit it. Download it. " + URL_EN + "."),
+    ],
+    "ar": [
+        dict(kind="x_open", title="اعثر عليه. عدّله. حمّله.", sub="تصاميم رقمية من السعودية",
+             voice="كل تصميم نقطة بداية. اجعله ملكك."),
+        dict(kind="x_browse", head="اعثر عليه", sub="حسب الموضوع أو اللون أو كمجموعة كاملة",
+             voice="تصفح حسب الموضوع، أو اللون، أو المجموعات الكاملة."),
+        dict(kind="x_edit", head="عدّله", sub="كل لون، مباشرة في متصفحك",
+             voice="افتح أي تصميم في محرر التصميم عبر الإنترنت. غيّر كل لون، وشاهد النتيجة مباشرة."),
+        dict(kind="x_text", head="كلماتك أنت", sub="عربي من اليمين إلى اليسار، بحروف متصلة",
+             text1="عيد ميلاد سعيد يا لينا", text2="Happy Birthday, Lina!",
+             voice="أضف كلماتك بالعربية أو بالإنجليزية."),
+        dict(kind="x_products", head="شاهده", sub="على قميص أو كوب أو زجاجة", foot="مثال بصري فقط، ولا يُباع أي منتج مادي.",
+             voice="شاهده على قميص أو كوب أو زجاجة، قبل أن تقرر."),
+        dict(kind="x_download", head="حمّله", sub="لا تدفع إلا عند التحميل",
+             chips=["بي إن جي شفاف", "٥٠٠٠ بكسل · ٤٠٠ نقطة", "تحميل فوري"], btn=["حمّل الملف", "جارٍ التحميل", "تم!"],
+             voice="وعندما يعجبك، حمّل ملف بي إن جي شفافًا، بدقة تصل إلى خمسة آلاف بكسل، بجودة طباعة. ولا تدفع إلا عند التحميل."),
+        dict(kind="x_trust", head="شروط واضحة", sub="",
+             lines=["الترخيص الشخصي مشمول في السعر", "ترخيص تجاري لبيع المنتجات المطبوعة", "ملف معيب؟ نصلحه أو نعيد إليك مالك"],
+             voice="السعر يشمل الترخيص الشخصي. وإذا أردت بيع منتجات مطبوعة، فأضف الترخيص التجاري."),
+        dict(kind="x_fresh", head="دائمًا جديد", sub="تصاميم جديدة تصل طوال الوقت", badge="جديد",
+             foot="الأعمال الفنية بالذكاء الاصطناعي، ونذكر ذلك دائمًا.",
+             voice="وتصاميم جديدة تصل طوال الوقت."),
+        dict(kind="x_cta", title="palmandcolor.com", sub="اعثر عليه. عدّله. حمّله.",
+             voice="اعثر عليه. عدّله. حمّله. " + URL_AR + "."),
+    ],
+}
+
 # ---------------------------------------------------------------- Stimme Arabisch: voll vokalisiert (Tashkeel)
 # Hoertest ergab: vokalisierter Text wird sauberer gesprochen. Anzeige/SRT bleiben unvokalisiert (Feld "voice").
 # Der Markenname "بالم آند كولور دوت كوم" bleibt unvokalisiert.
@@ -271,6 +325,15 @@ TASHKEEL = {
 "حمّل ملف بي إن جي شفافًا، بجودة طباعة، وفورًا.": "حَمِّلْ مِلَفًّا بِي إِنْ جِي شَفَّافًا، بِجَوْدَةِ طِبَاعَةٍ، وَفَوْرًا.",
 "ومجموعتنا تكبر باستمرار. تصاميم جديدة تصل طوال الوقت، فعُد لزيارتنا دائمًا.": "وَمَجْمُوعَتُنَا تَكْبُرُ بِاسْتِمْرَارٍ. تَصَامِيمُ جَدِيدَةٌ تَصِلُ طَوَالَ الْوَقْتِ، فَعُدْ لِزِيَارَتِنَا دَائِمًا.",
 "أراك قريبًا في بالم آند كولور دوت كوم!": "أَرَاكَ قَرِيبًا فِي بالم آند كولور دوت كوم!",
+"كل تصميم نقطة بداية. اجعله ملكك.": "كُلُّ تَصْمِيمٍ نُقْطَةُ بِدَايَةٍ. اِجْعَلْهُ مِلْكَكَ.",
+"تصفح حسب الموضوع، أو اللون، أو المجموعات الكاملة.": "تَصَفَّحْ حَسَبَ الْمَوْضُوعِ، أَوِ اللَّوْنِ، أَوِ الْمَجْمُوعَاتِ الْكَامِلَةِ.",
+"افتح أي تصميم في محرر التصميم عبر الإنترنت. غيّر كل لون، وشاهد النتيجة مباشرة.": "اِفْتَحْ أَيَّ تَصْمِيمٍ فِي مُحَرِّرِ التَّصْمِيمِ عَبْرَ الْإِنْتَرْنِتِ. غَيِّرْ كُلَّ لَوْنٍ، وَشَاهِدِ النَّتِيجَةَ مُبَاشَرَةً.",
+"أضف كلماتك بالعربية أو بالإنجليزية.": "أَضِفْ كَلِمَاتِكَ بِالْعَرَبِيَّةِ أَوْ بِالْإِنْجِلِيزِيَّةِ.",
+"شاهده على قميص أو كوب أو زجاجة، قبل أن تقرر.": "شَاهِدْهُ عَلَى قَمِيصٍ أَوْ كُوبٍ أَوْ زُجَاجَةٍ، قَبْلَ أَنْ تُقَرِّرَ.",
+"وعندما يعجبك، حمّل ملف بي إن جي شفافًا، بدقة تصل إلى خمسة آلاف بكسل، بجودة طباعة. ولا تدفع إلا عند التحميل.": "وَعِنْدَمَا يُعْجِبُكَ، حَمِّلْ مِلَفًّا بِي إِنْ جِي شَفَّافًا، بِدِقَّةٍ تَصِلُ إِلَى خَمْسَةِ آلَافِ بِكْسِل، بِجَوْدَةِ طِبَاعَةٍ. وَلَا تَدْفَعْ إِلَّا عِنْدَ التَّحْمِيلِ.",
+"السعر يشمل الترخيص الشخصي. وإذا أردت بيع منتجات مطبوعة، فأضف الترخيص التجاري.": "السِّعْرُ يَشْمَلُ التَّرْخِيصَ الشَّخْصِيَّ. وَإِذَا أَرَدْتَ بَيْعَ مُنْتَجَاتٍ مَطْبُوعَةٍ، فَأَضِفِ التَّرْخِيصَ التِّجَارِيَّ.",
+"وتصاميم جديدة تصل طوال الوقت.": "وَتَصَامِيمُ جَدِيدَةٌ تَصِلُ طَوَالَ الْوَقْتِ.",
+"اعثر عليه. عدّله. حمّله. بالم آند كولور دوت كوم.": "اِعْثُرْ عَلَيْهِ. عَدِّلْهُ. حَمِّلْهُ. بالم آند كولور دوت كوم.",
 }
 
 def vtext(lang, sc):

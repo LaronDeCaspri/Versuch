@@ -61,3 +61,15 @@ passenden Titel und regelmäßiges Posten wird kaum eines „viral“ gehen.
 | `home_*_poster.jpg`, `home_*.vtt` | Vorschaubild und Untertitel (WebVTT) für den `<video>`-Tag |
 Einbau: `website/embed_video.html`. Figur „Palmy" ist selbst gezeichnet (Code in `engine.py`), also ohne fremde Rechte. Keine Stückzahlen, keine Bewertungen; Hinweis „KI-generiert oder KI-gestützt" steht im Schlussbild (wie auf der Seite).
 Shorts-Titel-Vorschlag EN: "Meet Palmy – editable designs from Saudi Arabia" · AR: "تعرّف على بالمي – تصاميم قابلة للتعديل من السعودية".
+
+## Startseiten-Erlebnisvideo (`experience_*`, ohne Maskottchen)
+
+Daten stammen von palmandcolor.com (`fetch_site.py`), keine Stückzahlen, keine Bewertungen. Erstellen: `python3 engine_home.py render experience <en|ar> <wide|tall|square>`.
+
+| Datei | Format | Gerät / Einsatz | Dauer |
+|---|---|---|---|
+| `experience_en_wide.mp4`, `experience_ar_wide.mp4` | 1920×1080 | Desktop (Hero der Startseite), YouTube | EN 56 s / AR 60 s |
+| `experience_en_tall.mp4`, `experience_ar_tall.mp4` | 1080×1920 | Smartphone, Reels/Shorts/TikTok | gleich |
+| `experience_en_square.mp4`, `experience_ar_square.mp4` | 1080×1080 | Tablet, Feed-Posts | gleich |
+
+Je Datei `.srt`, `.vtt`, `_poster.jpg`. Arabisch: Hocharabisch, Sprachausgabe aus vokalisiertem Text; die AR-Fassung ist um zwei Sätze gekürzt, damit sie in eine Minute passt.

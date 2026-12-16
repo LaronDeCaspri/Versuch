@@ -795,13 +795,13 @@ def make_audio(path, scenes, bounds, voices):
         add(fx, bounds[i] - 0.3, whoosh())
     for s_i, sc in enumerate(scenes):
         t0 = bounds[s_i] + (0.1 if s_i > 0 else 0)
-        if sc["kind"] == "recolor":
+        if sc["kind"] in ("recolor", "x_edit"):
             for k_ in range(1, 6): add(fx, safe(t0 + 0.9 + k_ * 0.65 + 0.1), bloop(520 * 1.12 ** k_))
-        if sc["kind"] == "download": add(fx, safe(t0 + 2.6), chime(), 1.0)
-        if sc["kind"] == "hero" and sc.get("art") == "logo": add(fx, safe(bounds[s_i] + 0.35), chime(784), 1.0)
+        if sc["kind"] in ("download", "x_download"): add(fx, safe(t0 + 2.6), chime(), 1.0)
+        if sc["kind"] in ("x_open", "x_cta") or (sc["kind"] == "hero" and sc.get("art") == "logo"): add(fx, safe(bounds[s_i] + 0.35), chime(784), 1.0)
         if sc["kind"] == "mascot" and sc.get("mood") == "cta": add(fx, safe(bounds[s_i] + 0.6), chime(784), 1.0)
-        if sc["kind"] == "fresh":
-            for j in range(len(sc["designs"])): add(fx, safe(t0 + 0.5 + j * 0.55), bloop(660 + 40 * (j % 4), 0.2, 0.03))
+        if sc["kind"] in ("fresh", "x_fresh"):
+            for j in range(len(sc.get("designs", range(4)))): add(fx, safe(t0 + 0.5 + j * 0.55), bloop(660 + 40 * (j % 4), 0.2, 0.03))
     if os.environ.get("NOFX") == "1": fx[:] = 0  # Effekte abschaltbar: NOFX=1 python3 engine.py render ...
     mix = out * 0.42 * duck + vox + fx
     mix *= np.minimum(1, np.clip((dur - np.arange(len(mix)) / SR) / 1.0, 0, 1))
@@ -825,9 +825,9 @@ def render(vid, lang, novoice=False, stills=False):
     C.lang = lang; C.rtl = (lang == "ar"); C.theme = content.VIDEOS[vid]["theme"]
     scenes, bounds, voices = build_timeline(vid, lang, novoice)
     nf = int(bounds[-1] * FPS)
-    os.makedirs(OUT, exist_ok=True); base = os.path.join(OUT, f"{vid}_{lang}")
+    os.makedirs(OUT, exist_ok=True); base = os.path.join(OUT, f"{vid}_{lang}{os.environ.get('SUFFIX', '')}")
     if stills:
-        d = os.path.join(os.environ.get("STILLS_DIR", "/tmp"), f"{vid}_{lang}"); os.makedirs(d, exist_ok=True)
+        d = os.path.join(os.environ.get("STILLS_DIR", "/tmp"), f"{vid}_{lang}{os.environ.get('SUFFIX', '')}"); os.makedirs(d, exist_ok=True)
         for i, sc in enumerate(scenes):
             for j, off in enumerate([1.2, 2.6, 3.4]):
                 tt = bounds[i] + off
